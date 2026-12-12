@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<header class="page-header"><div><div class="eyebrow">Документы и данные</div><h1>Экспорт</h1><p class="lead">Сохраните до 5000 последних собственных результатов.</p></div></header>
+<section class="panel narrow"><form method="post" class="stack"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><label>Формат<select name="format"><option value="csv">CSV — анализ в табличном редакторе</option><option value="docx">DOCX — краткий отчет</option></select></label><p class="muted">CSV содержит вероятности, пороги и версии моделей. Разделитель выбирается в настройках. В DOCX включены адрес, класс, оценка и время анализа.</p><button type="submit">Сформировать документ</button></form></section>
+<section class="panel"><h2>Ваши выгрузки</h2>{% if logs %}<table><thead><tr><th>Дата</th><th>Формат</th><th>Записей</th></tr></thead><tbody>{% for item in logs %}<tr><td>{{ item.created_at|localtime }}</td><td>{{ item.format|upper }}</td><td>{{ item.row_count }}</td></tr>{% endfor %}</tbody></table>{% else %}<p class="empty">Экспорт еще не выполнялся.</p>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,158 @@
+{
+  "purpose_ru": "Диагностика чувствительности к форме URL; это не размеченный независимый тест качества.",
+  "probes": [
+    {
+      "url": "https://docs.python.org/3/library/sqlite3.html",
+      "verified_ground_truth": null,
+      "network_requested": false,
+      "model1": {
+        "phishing_probability": 0.9999819993972778,
+        "predicted_class": "phishing"
+      },
+      "model2": {
+        "phishing_probability": 0.9999758005142212,
+        "predicted_class": "phishing"
+      },
+      "model3": {
+        "phishing_probability": 0.46950066089630127,
+        "predicted_class": "legitimate"
+      }
+    },
+    {
+      "url": "https://docs.python.org/",
+      "verified_ground_truth": null,
+      "network_requested": false,
+      "model1": {
+        "phishing_probability": 0.9980331063270569,
+        "predicted_class": "phishing"
+      },
+      "model2": {
+        "phishing_probability": 0.9791135191917419,
+        "predicted_class": "phishing"
+      },
+      "model3": {
+        "phishing_probability": 0.46950066089630127,
+        "predicted_class": "legitimate"
+      }
+    },
+    {
+      "url": "https://www.docs.python.org/",
+      "verified_ground_truth": null,
+      "network_requested": false,
+      "model1": {
+        "phishing_probability": 0.0007039120537228882,
+        "predicted_class": "legitimate"
+      },
+      "model2": {
+        "phishing_probability": 0.004967950750142336,
+        "predicted_class": "legitimate"
+      },
+      "model3": {
+        "phishing_probability": 0.46950066089630127,
+        "predicted_class": "legitimate"
+      }
+    },
+    {
+      "url": "https://numpy.org/doc/stable/",
+      "verified_ground_truth": null,
+      "network_requested": false,
+      "model1": {
+        "phishing_probability": 0.9999816417694092,
+        "predicted_class": "phishing"
+      },
+      "model2": {
+        "phishing_probability": 0.9999923706054688,
+        "predicted_class": "phishing"
+      },
+      "model3": {
+        "phishing_probability": 0.04728298634290695,
+        "predicted_class": "legitimate"
+      }
+    },
+    {
+      "url": "https://numpy.org/",
+      "verified_ground_truth": null,
+      "network_requested": false,
+      "model1": {
+        "phishing_probability": 0.9995074272155762,
+        "predicted_class": "phishing"
+      },
+      "model2": {
+        "phishing_probability": 0.9875673055648804,
+        "predicted_class": "phishing"
+      },
+      "model3": {
+        "phishing_probability": 0.04728298634290695,
+        "predicted_class": "legitimate"
+      }
+    },
+    {
+      "url": "https://www.numpy.org/",
+      "verified_ground_truth": null,
+      "network_requested": false,
+      "model1": {
+        "phishing_probability": 0.0007333512767218053,
+        "predicted_class": "legitimate"
+      },
+      "model2": {
+        "phishing_probability": 0.0012634985614567995,
+        "predicted_class": "legitimate"
+      },
+      "model3": {
+        "phishing_probability": 0.04728298634290695,
+        "predicted_class": "legitimate"
+      }
+    },
+    {
+      "url": "https://example.com/a?x=1",
+      "verified_ground_truth": null,
+      "network_requested": false,
+      "model1": {
+        "phishing_probability": 1.0,
+        "predicted_class": "phishing"
+      },
+      "model2": {
+        "phishing_probability": 0.999951958656311,
+        "predicted_class": "phishing"
+      },
+      "model3": {
+        "phishing_probability": 0.17059151828289032,
+        "predicted_class": "legitimate"
+      }
+    },
+    {
+      "url": "https://example.com/",
+      "verified_ground_truth": null,
+      "network_requested": false,
+      "model1": {
+        "phishing_probability": 0.9999223947525024,
+        "predicted_class": "phishing"
+      },
+      "model2": {
+        "phishing_probability": 0.9992976188659668,
+        "predicted_class": "phishing"
+      },
+      "model3": {
+        "phishing_probability": 0.17059151828289032,
+        "predicted_class": "legitimate"
+      }
+    },
+    {
+      "url": "https://www.example.com/",
+      "verified_ground_truth": null,
+      "network_requested": false,
+      "model1": {
+        "phishing_probability": 0.002524268114939332,
+        "predicted_class": "legitimate"
+      },
+      "model2": {
+        "phishing_probability": 0.002464271616190672,
+        "predicted_class": "legitimate"
+      },
+      "model3": {
+        "phishing_probability": 0.17059151828289032,
+        "predicted_class": "legitimate"
+      }
+    }
+  ]
+}

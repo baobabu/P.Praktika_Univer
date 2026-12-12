@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<header class="page-header"><div><div class="eyebrow">Один адрес</div><h1>Анализ URL</h1><p class="lead">Вычисление признаков, оценка модели и сохранение результата.</p></div></header>
+{% if model_error %}<div class="notice warning">{{ model_error }}</div>{% endif %}
+{% if g.user.role == 'viewer' %}<div class="notice">Наблюдатель просматривает результаты. Запуск анализа доступен аналитику и администратору.</div>{% endif %}
+<section class="panel narrow"><form method="post" class="stack"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>Адрес сайта<input name="url" type="text" placeholder="https://example.org/page" maxlength="2048" value="{{ request.form.get('url','') }}" required><small>Можно указать домен без схемы: будет добавлено https://. URL не открывается.</small></label>
+<div class="form-grid"><label>Порог класса «фишинг»<input name="threshold" type="number" min="0.01" max="0.99" step="0.01" value="{{ request.form.get('threshold',settings.threshold) }}" required><small>Класс определяется при P(фишинг) ≥ порога.</small></label>
+<label>Модель<select name="model_name"><option value="">Основная модель</option>{% if metadata %}{% for entry in metadata.get('models',[]) %}<option value="{{ entry.id }}">{{ entry.get('name',entry.id) }}</option>{% endfor %}{% endif %}</select><small>Варианты сравниваются в разделе качества.</small></label></div>
+<button type="submit" {% if g.user.role == 'viewer' %}disabled{% endif %}>Рассчитать и сохранить</button>
+</form></section>
+<section class="panel narrow"><h2>Что будет сохранено</h2><p>Исходный и нормализованный URL, вероятность фишинга, класс, выбранный порог, версия модели, числовые признаки и предупреждения. Запись видна только владельцу.</p></section>
+{% endblock %}

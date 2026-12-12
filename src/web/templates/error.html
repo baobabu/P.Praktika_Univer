@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="panel narrow"><div class="eyebrow">{{ code }}</div><h1>{{ title }}</h1><p class="lead">{{ message }}</p><a class="button secondary" href="{{ url_for('dashboard' if g.user else 'login') }}">Вернуться</a></section>{% endblock %}

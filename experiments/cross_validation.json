@@ -1,0 +1,302 @@
+{
+  "method": "3-fold GroupKFold on a preselected training-only domain-group subset",
+  "subset_rows": 45000,
+  "subset_groups": 38235,
+  "seed": 42,
+  "epochs_per_fold": 8,
+  "note": "Reduced-budget exploratory comparison; no holdout validation or test rows used. Each fold fits its own scaler. Early stopping uses that fold validation.",
+  "models": {
+    "model1": {
+      "folds": [
+        {
+          "fold": 1,
+          "training_rows": 30000,
+          "validation_rows": 15000,
+          "best_epoch": 8,
+          "training_seconds": 0.18755189992953092,
+          "metrics": {
+            "rows": 15000,
+            "threshold": 0.5,
+            "accuracy": 0.9964666666666666,
+            "balanced_accuracy": 0.9953792463283899,
+            "precision": 0.998287996956439,
+            "recall": 0.9916855631141346,
+            "f1": 0.9949758270926155,
+            "roc_auc": 0.9978801934865416,
+            "pr_auc": 0.9981562355390512,
+            "log_loss": 0.02008288912475109,
+            "brier_score": 0.00334317609667778,
+            "specificity": 0.9990729295426453,
+            "false_positive_rate": 0.000927070457354759,
+            "false_negative_rate": 0.008314436885865457,
+            "confusion_matrix": [
+              [
+                9699,
+                9
+              ],
+              [
+                44,
+                5248
+              ]
+            ],
+            "confusion_labels": [
+              "legitimate",
+              "phishing"
+            ],
+            "positive_class": "phishing",
+            "tn": 9699,
+            "fp": 9,
+            "fn": 44,
+            "tp": 5248
+          }
+        },
+        {
+          "fold": 2,
+          "training_rows": 30000,
+          "validation_rows": 15000,
+          "best_epoch": 8,
+          "training_seconds": 0.1881197999464348,
+          "metrics": {
+            "rows": 15000,
+            "threshold": 0.5,
+            "accuracy": 0.995,
+            "balanced_accuracy": 0.9932886431944978,
+            "precision": 0.9984790874524715,
+            "recall": 0.9874036473021245,
+            "f1": 0.9929104830324227,
+            "roc_auc": 0.9967680223028892,
+            "pr_auc": 0.9968909118954485,
+            "log_loss": 0.02733975648880005,
+            "brier_score": 0.004571446683257818,
+            "specificity": 0.9991736390868712,
+            "false_positive_rate": 0.000826360913128809,
+            "false_negative_rate": 0.01259635269787554,
+            "confusion_matrix": [
+              [
+                9673,
+                8
+              ],
+              [
+                67,
+                5252
+              ]
+            ],
+            "confusion_labels": [
+              "legitimate",
+              "phishing"
+            ],
+            "positive_class": "phishing",
+            "tn": 9673,
+            "fp": 8,
+            "fn": 67,
+            "tp": 5252
+          }
+        },
+        {
+          "fold": 3,
+          "training_rows": 30000,
+          "validation_rows": 15000,
+          "best_epoch": 8,
+          "training_seconds": 0.18538809998426586,
+          "metrics": {
+            "rows": 15000,
+            "threshold": 0.5,
+            "accuracy": 0.9954666666666667,
+            "balanced_accuracy": 0.9940623145256958,
+            "precision": 0.9979091427485269,
+            "recall": 0.9892594686263426,
+            "f1": 0.9935654806964421,
+            "roc_auc": 0.9962862711704966,
+            "pr_auc": 0.9964102607281351,
+            "log_loss": 0.03011152520775795,
+            "brier_score": 0.004561072681099176,
+            "specificity": 0.998865160425049,
+            "false_positive_rate": 0.0011348395749509956,
+            "false_negative_rate": 0.010740531373657434,
+            "confusion_matrix": [
+              [
+                9682,
+                11
+              ],
+              [
+                57,
+                5250
+              ]
+            ],
+            "confusion_labels": [
+              "legitimate",
+              "phishing"
+            ],
+            "positive_class": "phishing",
+            "tn": 9682,
+            "fp": 11,
+            "fn": 57,
+            "tp": 5250
+          }
+        }
+      ],
+      "mean": {
+        "accuracy": 0.9956444444444444,
+        "precision": 0.9982254090524791,
+        "recall": 0.9894495596808673,
+        "f1": 0.99381726360716,
+        "roc_auc": 0.9969781623199757,
+        "pr_auc": 0.997152469387545
+      },
+      "std": {
+        "accuracy": 0.0007493206800038481,
+        "precision": 0.00029008132597631737,
+        "recall": 0.0021472777445042425,
+        "f1": 0.0010554418493411133,
+        "roc_auc": 0.0008174755087966743,
+        "pr_auc": 0.0009018959204598914
+      }
+    },
+    "model2": {
+      "folds": [
+        {
+          "fold": 1,
+          "training_rows": 30000,
+          "validation_rows": 15000,
+          "best_epoch": 8,
+          "training_seconds": 0.3652791000204161,
+          "metrics": {
+            "rows": 15000,
+            "threshold": 0.5,
+            "accuracy": 0.9974666666666666,
+            "balanced_accuracy": 0.9965815882732711,
+            "precision": 0.9992398327632079,
+            "recall": 0.9935752078609221,
+            "f1": 0.9963994693954898,
+            "roc_auc": 0.9985300167771177,
+            "pr_auc": 0.9985494888938717,
+            "log_loss": 0.01466045156121254,
+            "brier_score": 0.002395921852439642,
+            "specificity": 0.99958796868562,
+            "false_positive_rate": 0.00041203131437989287,
+            "false_negative_rate": 0.006424792139077854,
+            "confusion_matrix": [
+              [
+                9704,
+                4
+              ],
+              [
+                34,
+                5258
+              ]
+            ],
+            "confusion_labels": [
+              "legitimate",
+              "phishing"
+            ],
+            "positive_class": "phishing",
+            "tn": 9704,
+            "fp": 4,
+            "fn": 34,
+            "tp": 5258
+          }
+        },
+        {
+          "fold": 2,
+          "training_rows": 30000,
+          "validation_rows": 15000,
+          "best_epoch": 8,
+          "training_seconds": 0.3525339999468997,
+          "metrics": {
+            "rows": 15000,
+            "threshold": 0.5,
+            "accuracy": 0.9954666666666667,
+            "balanced_accuracy": 0.9936925311689948,
+            "precision": 0.9996194100856327,
+            "recall": 0.9875916525662719,
+            "f1": 0.9935691318327974,
+            "roc_auc": 0.9971175342067722,
+            "pr_auc": 0.9971169376516382,
+            "log_loss": 0.023260902613401413,
+            "brier_score": 0.004138764925301075,
+            "specificity": 0.9997934097717178,
+            "false_positive_rate": 0.00020659022828220226,
+            "false_negative_rate": 0.012408347433728144,
+            "confusion_matrix": [
+              [
+                9679,
+                2
+              ],
+              [
+                66,
+                5253
+              ]
+            ],
+            "confusion_labels": [
+              "legitimate",
+              "phishing"
+            ],
+            "positive_class": "phishing",
+            "tn": 9679,
+            "fp": 2,
+            "fn": 66,
+            "tp": 5253
+          }
+        },
+        {
+          "fold": 3,
+          "training_rows": 30000,
+          "validation_rows": 15000,
+          "best_epoch": 8,
+          "training_seconds": 0.3628784999018535,
+          "metrics": {
+            "rows": 15000,
+            "threshold": 0.5,
+            "accuracy": 0.9959333333333333,
+            "balanced_accuracy": 0.9942955051336634,
+            "precision": 0.9998094512195121,
+            "recall": 0.9886941775014132,
+            "f1": 0.9942207484604453,
+            "roc_auc": 0.9974202942721423,
+            "pr_auc": 0.9974486674723089,
+            "log_loss": 0.021414460614323616,
+            "brier_score": 0.0038536707870662212,
+            "specificity": 0.9998968327659136,
+            "false_positive_rate": 0.00010316723408645414,
+            "false_negative_rate": 0.011305822498586773,
+            "confusion_matrix": [
+              [
+                9692,
+                1
+              ],
+              [
+                60,
+                5247
+              ]
+            ],
+            "confusion_labels": [
+              "legitimate",
+              "phishing"
+            ],
+            "positive_class": "phishing",
+            "tn": 9692,
+            "fp": 1,
+            "fn": 60,
+            "tp": 5247
+          }
+        }
+      ],
+      "mean": {
+        "accuracy": 0.9962888888888889,
+        "precision": 0.9995562313561175,
+        "recall": 0.9899536793095357,
+        "f1": 0.9947297832295776,
+        "roc_auc": 0.9976892817520108,
+        "pr_auc": 0.9977050313392729
+      },
+      "std": {
+        "accuracy": 0.001046333988177152,
+        "precision": 0.00029001717248803687,
+        "recall": 0.003184413932662045,
+        "f1": 0.0014822415379539531,
+        "roc_auc": 0.0007436682399611855,
+        "pr_auc": 0.0007498950524038528
+      }
+    }
+  }
+}

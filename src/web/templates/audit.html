@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<header class="page-header"><div><div class="eyebrow">Администрирование</div><h1>Журнал действий</h1><p class="lead">Последние 200 служебных событий. Пароли и содержимое URL в журнал не записываются.</p></div></header>
+<section class="panel">{% if rows %}<div class="table-scroll"><table><thead><tr><th>Дата</th><th>Пользователь</th><th>Событие</th><th>Подробности</th></tr></thead><tbody>{% for item in rows %}<tr><td>{{ item.created_at|localtime }}</td><td>{{ item.username or '—' }}</td><td><code>{{ item.event }}</code></td><td>{{ item.details }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">Событий пока нет.</p>{% endif %}</section>
+{% endblock %}

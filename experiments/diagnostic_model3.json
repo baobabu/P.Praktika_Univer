@@ -1,0 +1,366 @@
+{
+  "stage": "post-hoc engineering correction after original holdout results were inspected",
+  "selection_reason_ru": "Устранение зависимости от www, схемы, пути и запроса; не максимизация метрики на уже просмотренном test.",
+  "test_status_ru": "Повторно используемый диагностический набор; результат не является независимым подтверждением улучшения.",
+  "configuration_search_performed": false,
+  "original_models_retrained": false,
+  "result": {
+    "config": {
+      "id": "model3",
+      "name": "Доменная модель без признаков формы URL",
+      "hidden": [
+        32,
+        16,
+        8
+      ],
+      "epochs": 25,
+      "learning_rate": 0.001,
+      "l2": 0.0001,
+      "feature_mode": "canonical_hostname"
+    },
+    "architecture": [
+      64,
+      32,
+      16,
+      8,
+      1
+    ],
+    "parameter_count": 2753,
+    "nonconstant_training_features": 34,
+    "best_epoch": 23,
+    "best_validation_loss": 0.3725980520248413,
+    "training_seconds": 2.9651254999917,
+    "train": {
+      "rows": 159967,
+      "threshold": 0.5,
+      "accuracy": 0.8328405233579426,
+      "balanced_accuracy": 0.8070714751621637,
+      "precision": 0.9036649649275723,
+      "recall": 0.6633557783126657,
+      "f1": 0.7650841620690867,
+      "roc_auc": 0.875252116200128,
+      "pr_auc": 0.8788982138098618,
+      "log_loss": 0.38375791907310486,
+      "brier_score": 0.1230556070804596,
+      "specificity": 0.9507871720116619,
+      "false_positive_rate": 0.04921282798833819,
+      "false_negative_rate": 0.3366442216873343,
+      "confusion_matrix": [
+        [
+          89683,
+          4642
+        ],
+        [
+          22098,
+          43544
+        ]
+      ],
+      "confusion_labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "positive_class": "phishing",
+      "tn": 89683,
+      "fp": 4642,
+      "fn": 22098,
+      "tp": 43544
+    },
+    "validation": {
+      "rows": 37377,
+      "threshold": 0.5,
+      "accuracy": 0.8366642587687615,
+      "balanced_accuracy": 0.8274298979083294,
+      "precision": 0.916891689168917,
+      "recall": 0.7098310202659543,
+      "f1": 0.8001832880568193,
+      "roc_auc": 0.89183135407707,
+      "pr_auc": 0.9082465659259089,
+      "log_loss": 0.3725980520248413,
+      "brier_score": 0.12015572190284729,
+      "specificity": 0.9450287755507045,
+      "false_positive_rate": 0.054971224449295496,
+      "false_negative_rate": 0.29016897973404565,
+      "confusion_matrix": [
+        [
+          19048,
+          1108
+        ],
+        [
+          4997,
+          12224
+        ]
+      ],
+      "confusion_labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "positive_class": "phishing",
+      "tn": 19048,
+      "fp": 1108,
+      "fn": 4997,
+      "tp": 12224
+    },
+    "test": {
+      "rows": 37542,
+      "threshold": 0.5,
+      "accuracy": 0.8423099461935966,
+      "balanced_accuracy": 0.8325132285865543,
+      "precision": 0.9203645599880472,
+      "recall": 0.7173634563875626,
+      "f1": 0.806282722513089,
+      "roc_auc": 0.8903123913950928,
+      "pr_auc": 0.9079697620593861,
+      "log_loss": 0.3661990165710449,
+      "brier_score": 0.11655523627996445,
+      "specificity": 0.947663000785546,
+      "false_positive_rate": 0.05233699921445405,
+      "false_negative_rate": 0.2826365436124374,
+      "confusion_matrix": [
+        [
+          19302,
+          1066
+        ],
+        [
+          4854,
+          12320
+        ]
+      ],
+      "confusion_labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "positive_class": "phishing",
+      "tn": 19302,
+      "fp": 1066,
+      "fn": 4854,
+      "tp": 12320
+    },
+    "train_test_accuracy_gap": -0.009469422835653996,
+    "validation_test_accuracy_gap": -0.005645687424835066
+  },
+  "cross_validation": {
+    "method": "3-fold GroupKFold on a preselected training-only domain-group subset",
+    "subset_rows": 45000,
+    "subset_groups": 38235,
+    "seed": 42,
+    "epochs_per_fold": 8,
+    "note": "Reduced-budget exploratory comparison; no holdout validation or test rows used. Each fold fits its own scaler. Early stopping uses that fold validation.",
+    "models": {
+      "model3": {
+        "folds": [
+          {
+            "fold": 1,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "best_epoch": 7,
+            "training_seconds": 0.19052549998741597,
+            "metrics": {
+              "rows": 15000,
+              "threshold": 0.5,
+              "accuracy": 0.7987333333333333,
+              "balanced_accuracy": 0.7368919618389864,
+              "precision": 0.8440811383590675,
+              "recall": 0.526832955404384,
+              "f1": 0.6487492728330425,
+              "roc_auc": 0.8186042454797238,
+              "pr_auc": 0.7894668053258282,
+              "log_loss": 0.4438890814781189,
+              "brier_score": 0.1436534970998764,
+              "specificity": 0.9469509682735888,
+              "false_positive_rate": 0.053049031726411205,
+              "false_negative_rate": 0.47316704459561604,
+              "confusion_matrix": [
+                [
+                  9193,
+                  515
+                ],
+                [
+                  2504,
+                  2788
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 9193,
+              "fp": 515,
+              "fn": 2504,
+              "tp": 2788
+            }
+          },
+          {
+            "fold": 2,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "best_epoch": 8,
+            "training_seconds": 0.19402970001101494,
+            "metrics": {
+              "rows": 15000,
+              "threshold": 0.5,
+              "accuracy": 0.7958666666666666,
+              "balanced_accuracy": 0.7413889423425083,
+              "precision": 0.810283200439923,
+              "recall": 0.5540515134423764,
+              "f1": 0.6581062974542207,
+              "roc_auc": 0.824209397664808,
+              "pr_auc": 0.7941039296299159,
+              "log_loss": 0.44415634870529175,
+              "brier_score": 0.14390625059604645,
+              "specificity": 0.9287263712426402,
+              "false_positive_rate": 0.07127362875735978,
+              "false_negative_rate": 0.4459484865576236,
+              "confusion_matrix": [
+                [
+                  8991,
+                  690
+                ],
+                [
+                  2372,
+                  2947
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 8991,
+              "fp": 690,
+              "fn": 2372,
+              "tp": 2947
+            }
+          },
+          {
+            "fold": 3,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "best_epoch": 8,
+            "training_seconds": 0.19318900001235306,
+            "metrics": {
+              "rows": 15000,
+              "threshold": 0.5,
+              "accuracy": 0.7842666666666667,
+              "balanced_accuracy": 0.716435438510608,
+              "precision": 0.837186584174536,
+              "recall": 0.4844544940644432,
+              "f1": 0.6137502984005729,
+              "roc_auc": 0.8220670709103761,
+              "pr_auc": 0.7827353974951095,
+              "log_loss": 0.4563120901584625,
+              "brier_score": 0.14867421984672546,
+              "specificity": 0.9484163829567729,
+              "false_positive_rate": 0.05158361704322707,
+              "false_negative_rate": 0.5155455059355568,
+              "confusion_matrix": [
+                [
+                  9193,
+                  500
+                ],
+                [
+                  2736,
+                  2571
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 9193,
+              "fp": 500,
+              "fn": 2736,
+              "tp": 2571
+            }
+          }
+        ],
+        "mean": {
+          "accuracy": 0.7929555555555554,
+          "precision": 0.8305169743245088,
+          "recall": 0.5217796543037344,
+          "f1": 0.6402019562292788,
+          "roc_auc": 0.8216269046849692,
+          "pr_auc": 0.7887687108169512
+        },
+        "std": {
+          "accuracy": 0.007660093800798829,
+          "precision": 0.017858833208254994,
+          "recall": 0.03507261275672901,
+          "f1": 0.023380678537106913,
+          "roc_auc": 0.00282838160154892,
+          "pr_auc": 0.0057163259776297866
+        }
+      }
+    }
+  },
+  "variant_invariance_passed": true,
+  "probes": [
+    {
+      "url": "https://docs.python.org/3/library/sqlite3.html",
+      "canonical": "https://docs.python.org/",
+      "probability": 0.46950066089630127,
+      "ground_truth": null,
+      "network_requested": false
+    },
+    {
+      "url": "https://docs.python.org/",
+      "canonical": "https://docs.python.org/",
+      "probability": 0.46950066089630127,
+      "ground_truth": null,
+      "network_requested": false
+    },
+    {
+      "url": "https://www.docs.python.org/",
+      "canonical": "https://docs.python.org/",
+      "probability": 0.46950066089630127,
+      "ground_truth": null,
+      "network_requested": false
+    },
+    {
+      "url": "https://numpy.org/doc/stable/",
+      "canonical": "https://numpy.org/",
+      "probability": 0.04728298634290695,
+      "ground_truth": null,
+      "network_requested": false
+    },
+    {
+      "url": "https://numpy.org/",
+      "canonical": "https://numpy.org/",
+      "probability": 0.04728298634290695,
+      "ground_truth": null,
+      "network_requested": false
+    },
+    {
+      "url": "https://www.numpy.org/",
+      "canonical": "https://numpy.org/",
+      "probability": 0.04728298634290695,
+      "ground_truth": null,
+      "network_requested": false
+    },
+    {
+      "url": "https://example.com/a?x=1",
+      "canonical": "https://example.com/",
+      "probability": 0.17059151828289032,
+      "ground_truth": null,
+      "network_requested": false
+    },
+    {
+      "url": "https://example.com/",
+      "canonical": "https://example.com/",
+      "probability": 0.17059151828289032,
+      "ground_truth": null,
+      "network_requested": false
+    },
+    {
+      "url": "https://www.example.com/",
+      "canonical": "https://example.com/",
+      "probability": 0.17059151828289032,
+      "ground_truth": null,
+      "network_requested": false
+    }
+  ],
+  "total_seconds": 22.57502019999083,
+  "completed_at_utc": "2026-12-12T09:33:31.477346+00:00",
+  "domain_feature_sha256": "ac3c0841f71921bb029176b8c43e4574256837ec6c9b15bcec3b2cdd8d5feedd"
+}

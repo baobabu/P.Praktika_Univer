@@ -1,0 +1,26 @@
+{
+  "workspace": "C:\\Users\\Svedima\\Desktop\\B24 and Claude\\practice_work\\qa_web_background",
+  "cached_archive_used": true,
+  "jobs": [
+    {
+      "action": "train",
+      "status": "completed",
+      "seconds": 21.040340299950913
+    }
+  ],
+  "selected_model": "model3",
+  "models": [
+    "model1",
+    "model2",
+    "model3"
+  ],
+  "analysis_status": {
+    "model1": 302,
+    "model2": 302,
+    "model3": 302
+  },
+  "exports": [
+    "csv",
+    "docx"
+  ]
+}

@@ -1,0 +1,63 @@
+test_binary_metrics_positive_class (test_ml.NetworkTests.test_binary_metrics_positive_class) ... ok
+test_saved_model_preserves_probability (test_ml.NetworkTests.test_saved_model_preserves_probability) ... ok
+test_scaler_is_fitted_only_on_supplied_training_rows (test_ml.NetworkTests.test_scaler_is_fitted_only_on_supplied_training_rows) ... ok
+test_sigmoid_outputs_and_loss_are_finite (test_ml.NetworkTests.test_sigmoid_outputs_and_loss_are_finite) ... ok
+test_analysis_respects_data_only_workspace (test_ml.SavedExperimentTests.test_analysis_respects_data_only_workspace)
+Регрессия GUI: нет src в рабочей папке, вывод не выходит за ее пределы. ... ok
+test_domain_model_is_invariant_to_url_form (test_ml.SavedExperimentTests.test_domain_model_is_invariant_to_url_form) ... ok
+test_domain_split_and_no_duplicate_indices (test_ml.SavedExperimentTests.test_domain_split_and_no_duplicate_indices) ... ok
+test_invalid_threshold_and_model (test_ml.SavedExperimentTests.test_invalid_threshold_and_model) ... ok
+test_metadata_copy_does_not_change_service (test_ml.SavedExperimentTests.test_metadata_copy_does_not_change_service) ... ok
+test_model_switching_and_no_network (test_ml.SavedExperimentTests.test_model_switching_and_no_network) ... ok
+test_recorded_holdout_results_meet_requirement (test_ml.SavedExperimentTests.test_recorded_holdout_results_meet_requirement) ... ok
+test_ipv4_and_ipv6 (test_ml.UrlFeatureTests.test_ipv4_and_ipv6) ... ok
+test_malformed_urls_rejected (test_ml.UrlFeatureTests.test_malformed_urls_rejected) ... ok
+test_missing_scheme_and_idn (test_ml.UrlFeatureTests.test_missing_scheme_and_idn) ... ok
+test_no_network_for_feature_extraction (test_ml.UrlFeatureTests.test_no_network_for_feature_extraction) ... ok
+test_normalization_and_feature_consistency (test_ml.UrlFeatureTests.test_normalization_and_feature_consistency) ... ok
+test_group_leak_is_detected_even_without_row_overlap (test_verification.VerificationTests.test_group_leak_is_detected_even_without_row_overlap) ... ok
+test_independent_confusion_matrix_and_threshold_boundary (test_verification.VerificationTests.test_independent_confusion_matrix_and_threshold_boundary) ... ok
+test_logical_count_excludes_docstrings_and_continuations (test_verification.VerificationTests.test_logical_count_excludes_docstrings_and_continuations) ... ok
+test_metric_comparison_rejects_small_but_material_difference (test_verification.VerificationTests.test_metric_comparison_rejects_small_but_material_difference) ... ok
+test_missing_duplicate_and_out_of_range_indexes (test_verification.VerificationTests.test_missing_duplicate_and_out_of_range_indexes) ... ok
+test_nonfinite_data_is_rejected (test_verification.VerificationTests.test_nonfinite_data_is_rejected) ... ok
+test_schema_constraints_are_active_in_isolation (test_verification.VerificationTests.test_schema_constraints_are_active_in_isolation) ... ok
+test_weights_shape_and_zero_scale (test_verification.VerificationTests.test_weights_shape_and_zero_scale) ... ok
+test_analysis_history_favorite_and_exports (test_web.WebTest.test_analysis_history_favorite_and_exports) ... ok
+test_batch_is_atomic_and_limits_are_enforced (test_web.WebTest.test_batch_is_atomic_and_limits_are_enforced) ... ok
+test_cross_user_access_and_server_roles (test_web.WebTest.test_cross_user_access_and_server_roles) ... ok
+test_csrf_required_for_login_and_mutations (test_web.WebTest.test_csrf_required_for_login_and_mutations) ... ok
+test_csrf_valid_feedback_is_local_and_scoped (test_web.WebTest.test_csrf_valid_feedback_is_local_and_scoped) ... ok
+test_get_all_pages_and_headers (test_web.WebTest.test_get_all_pages_and_headers) ... ok
+test_invalid_inputs_never_persist (test_web.WebTest.test_invalid_inputs_never_persist) ... ok
+test_login_password_hash_and_throttle (test_web.WebTest.test_login_password_hash_and_throttle) ... ok
+test_settings_change_behavior_and_safe_admin_actions (test_web.WebTest.test_settings_change_behavior_and_safe_admin_actions) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 19.826s
+
+OK
+{
+  "facts": "C:\\Users\\Svedima\\AppData\\Local\\Temp\\tmpyxcwegff\\workspace\\experiments\\chapter2_facts.json",
+  "notebook": "C:\\Users\\Svedima\\AppData\\Local\\Temp\\tmpyxcwegff\\workspace\\experiments\\research.ipynb",
+  "models": {
+    "model1": {
+      "epochs_run": 17,
+      "best_epoch": 11,
+      "parameter_count": 2753,
+      "training_seconds": 1.949776399997063
+    },
+    "model2": {
+      "epochs_run": 20,
+      "best_epoch": 14,
+      "parameter_count": 12097,
+      "training_seconds": 4.186652999953367
+    },
+    "model3": {
+      "epochs_run": 25,
+      "best_epoch": 23,
+      "parameter_count": 2753,
+      "training_seconds": 2.9651254999917
+    }
+  }
+}

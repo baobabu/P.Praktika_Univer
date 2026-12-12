@@ -1,0 +1,10 @@
+{
+  "selected_model": "model2",
+  "criterion": "highest validation average precision (PR-AUC); validation loss as tie breaker",
+  "threshold": 0.5,
+  "test_used_for_selection": false,
+  "validation_scores": {
+    "model1": 0.998887833214102,
+    "model2": 0.998986830653422
+  }
+}

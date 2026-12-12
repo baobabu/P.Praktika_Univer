@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/.session_key
+data/application.db
+data/application.db-wal
+data/application.db-shm
+build/
+dist/
+*.spec
+qa_*/

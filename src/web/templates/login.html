@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<section class="login-card">
+  <div class="eyebrow">ВебАналитик</div><h1>Анализ начинается<br>с адреса</h1>
+  <p class="lead">Классификация URL по лексическим признакам с помощью обученных моделей.</p>
+  <form method="post" class="stack"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label>Логин<input name="username" autocomplete="username" required maxlength="80" autofocus></label>
+    <label>Пароль<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+    <button type="submit">Войти в рабочее пространство</button>
+  </form>
+  <p class="muted small">Учетные записи учебной версии указаны в файле <code>docs/demo_accounts.json</code>. Анализируемые сайты сервером не открываются.</p>
+</section>{% endblock %}

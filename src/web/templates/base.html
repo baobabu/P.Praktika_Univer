@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} — ВебАналитик</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+{% if g.user %}
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">ВА</span><span>ВебАналитик<small>Учебный интеллектуальный сервис</small></span></a>
+  <div class="sidebar-label">Рабочее пространство</div>
+  <nav aria-label="Главное меню">
+  {% for endpoint, label in navigation %}<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}class="active" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  <div class="sidebar-user"><strong>{{ g.user.full_name }}</strong><small>{{ role_labels[g.user.role] }}</small>
+    <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-button" type="submit">Выйти</button></form>
+  </div>
+</aside>
+{% endif %}
+<main id="content" class="{% if g.user %}main{% else %}public-main{% endif %}">
+{% if g.user %}<nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="{{ url_for('dashboard') }}">Рабочее пространство</a><span aria-hidden="true">/</span><span>{{ title }}</span></nav>{% endif %}
+{% for category, message in get_flashed_messages(with_categories=true) %}<div class="notice {{ category }}" role="status">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+<footer>Бочаров Вадим Сергеевич · Преддипломная практика · Учебный прототип</footer>
+</main>
+</body></html>

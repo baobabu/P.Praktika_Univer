@@ -1,0 +1,2523 @@
+{
+  "completed_at_utc": "2026-12-12T09:48:45.902356+00:00",
+  "root": "C:\\Users\\Svedima\\Desktop\\B24 and Claude\\practice_work\\project",
+  "status": "passed",
+  "summary_ru": "Проверок: 19; успешно: 19; ошибок: 0. Формальные ограничения перечислены отдельно.",
+  "seconds": 11.290121800033376,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.5.5",
+    "blas_threads": 2
+  },
+  "checks": [
+    {
+      "name": "Обязательные файлы",
+      "status": "passed",
+      "details": {
+        "files": [
+          "main.py",
+          "requirements.txt",
+          "README.md",
+          "experiments/research.ipynb",
+          "data/manifest.json",
+          "data/raw/phiusiil.zip",
+          "data/raw/PhiUSIIL_Phishing_URL_Dataset.csv",
+          "data/processed/dataset.npz",
+          "data/processed/domain_features.npz",
+          "data/processed/url_features.csv.gz",
+          "data/processed/excluded.csv",
+          "models/metadata.json",
+          "models/model1.npz",
+          "models/model2.npz",
+          "models/model3.npz",
+          "models/selected.npz",
+          "experiments/metrics.json",
+          "experiments/selection_before_test.json",
+          "experiments/diagnostic_model3.json",
+          "src/web/schema.sql"
+        ]
+      },
+      "seconds": 0.000829
+    },
+    {
+      "name": "Импорт зависимостей",
+      "status": "passed",
+      "details": {
+        "imported": {
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "sklearn": "1.10.0",
+          "flask": "3.1.3",
+          "tldextract": "5.4.0",
+          "matplotlib": "3.11.2",
+          "docx": "1.2.0",
+          "threadpoolctl": "3.8.0"
+        },
+        "requirements_versions": {
+          "Flask": "3.1.3",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "matplotlib": "3.11.2",
+          "scikit-learn": "1.10.0",
+          "tldextract": "5.4.0",
+          "python-docx": "1.2.0",
+          "lxml": "6.1.1",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "seconds": 0.70355
+    },
+    {
+      "name": "Чтение manifest",
+      "status": "passed",
+      "details": {
+        "source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+        "download_url": "https://archive.ics.uci.edu/static/public/967/phiusiil%2Bphishing%2Burl%2Bdataset.zip",
+        "citation": "Prasad, A. & Chandra, S. (2024). PhiUSIIL Phishing URL (Website). UCI Machine Learning Repository. DOI: 10.1016/j.cose.2023.103545.",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "downloaded_at_utc": "2026-12-12T09:24:14.750264+00:00",
+        "archive_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+        "csv_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+        "feature_csv_sha256": "5a34e9c953497d00427406780571ec716259396930f18c68b77ef58a6c3daa43",
+        "source_rows": 235795,
+        "source_columns": 56,
+        "source_label_counts": {
+          "1": 134850,
+          "0": 100945
+        },
+        "source_labels": {
+          "0": "phishing",
+          "1": "legitimate"
+        },
+        "model_target": {
+          "0": "legitimate",
+          "1": "phishing"
+        },
+        "feature_version": "url-lexical-v1",
+        "feature_names": [
+          "url_length",
+          "host_length",
+          "path_length",
+          "query_length",
+          "fragment_length",
+          "https",
+          "is_ip",
+          "explicit_port",
+          "host_labels",
+          "max_host_label_length",
+          "mean_host_label_length",
+          "suffix_length",
+          "punycode",
+          "host_digit_ratio",
+          "host_hyphen_ratio",
+          "url_digit_ratio",
+          "url_letter_ratio",
+          "url_upper_ratio",
+          "url_nonascii_ratio",
+          "host_entropy",
+          "path_entropy",
+          "query_entropy",
+          "url_entropy",
+          "path_depth",
+          "query_parameters",
+          "has_fragment",
+          "has_query",
+          "double_slash_path",
+          "embedded_http",
+          "encoded_characters",
+          "longest_digit_run",
+          "longest_alpha_run",
+          "host_vowel_ratio",
+          "host_unique_ratio",
+          "host_suspicious_words",
+          "path_suspicious_words",
+          "extension_html",
+          "extension_script",
+          "extension_archive",
+          "www_prefix",
+          "count_dot",
+          "count_hyphen",
+          "count_underscore",
+          "count_slash",
+          "count_question",
+          "count_equals",
+          "count_ampersand",
+          "count_percent",
+          "count_at",
+          "count_tilde",
+          "count_semicolon",
+          "count_colon",
+          "suffix_com",
+          "suffix_org",
+          "suffix_net",
+          "suffix_edu",
+          "suffix_gov",
+          "suffix_ru",
+          "suffix_cn",
+          "suffix_uk",
+          "suffix_de",
+          "suffix_xyz",
+          "suffix_top",
+          "suffix_online"
+        ],
+        "feature_count": 64,
+        "retained_rows": 234886,
+        "invalid_rows": 10,
+        "conflicting_label_rows_removed": 2,
+        "duplicate_normalized_urls_removed": 897,
+        "unique_registered_domains": 175503,
+        "split_method": "GroupShuffleSplit by ICANN registered domain, offline bundled PSL, 70/15/15 group proportions; seed 42, then 43",
+        "seed": 42,
+        "group_overlap": 0,
+        "splits": {
+          "train": {
+            "rows": 159967,
+            "groups": 122852,
+            "phishing": 65642,
+            "legitimate": 94325
+          },
+          "validation": {
+            "rows": 37377,
+            "groups": 26325,
+            "phishing": 17221,
+            "legitimate": 20156
+          },
+          "test": {
+            "rows": 37542,
+            "groups": 26326,
+            "phishing": 17174,
+            "legitimate": 20368
+          }
+        },
+        "preparation_seconds": 51.79062220000196,
+        "excluded_original_features": "All original engineered columns excluded. Only raw URL and label are used; features are recomputed without page content, reputation lookup or target-derived probabilities.",
+        "network_policy": "Only UCI dataset archive is downloaded. Dataset URLs are never visited or resolved."
+      },
+      "seconds": 0.000219
+    },
+    {
+      "name": "Чтение metadata",
+      "status": "passed",
+      "details": {
+        "model_version": "phiusiil-url-dlm-1.1",
+        "selected_model": "model3",
+        "models": [
+          {
+            "id": "model1",
+            "name": "Базовая глубокая сеть",
+            "architecture": [
+              64,
+              32,
+              16,
+              8,
+              1
+            ],
+            "file": "model1.npz",
+            "test_accuracy": 0.9973096798252624
+          },
+          {
+            "id": "model2",
+            "name": "Расширенная глубокая сеть",
+            "architecture": [
+              64,
+              96,
+              48,
+              24,
+              1
+            ],
+            "file": "model2.npz",
+            "test_accuracy": 0.9972564061584359
+          },
+          {
+            "id": "model3",
+            "name": "Доменная модель без признаков формы URL",
+            "architecture": [
+              64,
+              32,
+              16,
+              8,
+              1
+            ],
+            "file": "model3.npz",
+            "test_accuracy": 0.8423099461935966,
+            "feature_mode": "canonical_hostname",
+            "evaluation_status": "post_hoc_diagnostic"
+          }
+        ],
+        "feature_version": "url-lexical-v1",
+        "feature_names": [
+          "url_length",
+          "host_length",
+          "path_length",
+          "query_length",
+          "fragment_length",
+          "https",
+          "is_ip",
+          "explicit_port",
+          "host_labels",
+          "max_host_label_length",
+          "mean_host_label_length",
+          "suffix_length",
+          "punycode",
+          "host_digit_ratio",
+          "host_hyphen_ratio",
+          "url_digit_ratio",
+          "url_letter_ratio",
+          "url_upper_ratio",
+          "url_nonascii_ratio",
+          "host_entropy",
+          "path_entropy",
+          "query_entropy",
+          "url_entropy",
+          "path_depth",
+          "query_parameters",
+          "has_fragment",
+          "has_query",
+          "double_slash_path",
+          "embedded_http",
+          "encoded_characters",
+          "longest_digit_run",
+          "longest_alpha_run",
+          "host_vowel_ratio",
+          "host_unique_ratio",
+          "host_suspicious_words",
+          "path_suspicious_words",
+          "extension_html",
+          "extension_script",
+          "extension_archive",
+          "www_prefix",
+          "count_dot",
+          "count_hyphen",
+          "count_underscore",
+          "count_slash",
+          "count_question",
+          "count_equals",
+          "count_ampersand",
+          "count_percent",
+          "count_at",
+          "count_tilde",
+          "count_semicolon",
+          "count_colon",
+          "suffix_com",
+          "suffix_org",
+          "suffix_net",
+          "suffix_edu",
+          "suffix_gov",
+          "suffix_ru",
+          "suffix_cn",
+          "suffix_uk",
+          "suffix_de",
+          "suffix_xyz",
+          "suffix_top",
+          "suffix_online"
+        ],
+        "feature_names_ru": {
+          "url_length": "Длина URL",
+          "host_length": "Длина имени узла",
+          "path_length": "Длина пути",
+          "query_length": "Длина строки запроса",
+          "fragment_length": "Длина фрагмента",
+          "https": "Схема HTTPS",
+          "is_ip": "IP вместо домена",
+          "explicit_port": "Явно заданный порт",
+          "host_labels": "Число частей домена",
+          "max_host_label_length": "Максимальная длина части домена",
+          "mean_host_label_length": "Средняя длина части домена",
+          "suffix_length": "Длина доменной зоны",
+          "punycode": "Наличие Punycode",
+          "host_digit_ratio": "Доля цифр в домене",
+          "host_hyphen_ratio": "Доля дефисов в домене",
+          "url_digit_ratio": "Доля цифр в URL",
+          "url_letter_ratio": "Доля букв в URL",
+          "url_upper_ratio": "Доля заглавных букв",
+          "url_nonascii_ratio": "Доля символов вне ASCII",
+          "host_entropy": "Энтропия домена",
+          "path_entropy": "Энтропия пути",
+          "query_entropy": "Энтропия запроса",
+          "url_entropy": "Энтропия URL",
+          "path_depth": "Глубина пути",
+          "query_parameters": "Число параметров",
+          "has_fragment": "Наличие фрагмента",
+          "has_query": "Наличие запроса",
+          "double_slash_path": "Двойная косая черта в пути",
+          "embedded_http": "HTTP внутри пути или запроса",
+          "encoded_characters": "Число кодированных символов",
+          "longest_digit_run": "Наибольшая последовательность цифр",
+          "longest_alpha_run": "Наибольшая последовательность букв",
+          "host_vowel_ratio": "Доля гласных в домене",
+          "host_unique_ratio": "Доля уникальных символов домена",
+          "host_suspicious_words": "Служебные слова в домене",
+          "path_suspicious_words": "Служебные слова в пути",
+          "extension_html": "Расширение HTML",
+          "extension_script": "Расширение серверного сценария",
+          "extension_archive": "Расширение архива или приложения",
+          "www_prefix": "Префикс www",
+          "count_dot": "Число символов .",
+          "count_hyphen": "Число символов -",
+          "count_underscore": "Число символов _",
+          "count_slash": "Число символов /",
+          "count_question": "Число символов ?",
+          "count_equals": "Число символов =",
+          "count_ampersand": "Число символов &",
+          "count_percent": "Число символов %",
+          "count_at": "Число символов @",
+          "count_tilde": "Число символов ~",
+          "count_semicolon": "Число символов ;",
+          "count_colon": "Число символов :",
+          "suffix_com": "Доменная зона .com",
+          "suffix_org": "Доменная зона .org",
+          "suffix_net": "Доменная зона .net",
+          "suffix_edu": "Доменная зона .edu",
+          "suffix_gov": "Доменная зона .gov",
+          "suffix_ru": "Доменная зона .ru",
+          "suffix_cn": "Доменная зона .cn",
+          "suffix_uk": "Доменная зона .uk",
+          "suffix_de": "Доменная зона .de",
+          "suffix_xyz": "Доменная зона .xyz",
+          "suffix_top": "Доменная зона .top",
+          "suffix_online": "Доменная зона .online"
+        },
+        "feature_count": 64,
+        "label_names_ru": {
+          "legitimate": "Легитимный",
+          "phishing": "Фишинговый"
+        },
+        "positive_class": "phishing",
+        "default_threshold": 0.5,
+        "architecture": [
+          64,
+          32,
+          16,
+          8,
+          1
+        ],
+        "test_metrics": {
+          "rows": 37542,
+          "threshold": 0.5,
+          "accuracy": 0.8423099461935966,
+          "balanced_accuracy": 0.8325132285865543,
+          "precision": 0.9203645599880472,
+          "recall": 0.7173634563875626,
+          "f1": 0.806282722513089,
+          "roc_auc": 0.8903123913950928,
+          "pr_auc": 0.9079697620593861,
+          "log_loss": 0.3661990165710449,
+          "brier_score": 0.11655523627996445,
+          "specificity": 0.947663000785546,
+          "false_positive_rate": 0.05233699921445405,
+          "false_negative_rate": 0.2826365436124374,
+          "confusion_matrix": [
+            [
+              19302,
+              1066
+            ],
+            [
+              4854,
+              12320
+            ]
+          ],
+          "confusion_labels": [
+            "legitimate",
+            "phishing"
+          ],
+          "positive_class": "phishing",
+          "tn": 19302,
+          "fp": 1066,
+          "fn": 4854,
+          "tp": 12320
+        },
+        "dataset_source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+        "dataset_license": "CC BY 4.0",
+        "dataset_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+        "training_time_utc": "2026-12-12T09:26:28.026287+00:00",
+        "limitations": [
+          "Доменная модель 3 добавлена после изучения исходного теста. Ее качество на этой же выборке носит диагностический характер; нужен новый независимый набор.",
+          "Модель 3 не анализирует путь и параметры: разные страницы одного узла получают одинаковую оценку, включая потенциально взломанные страницы.",
+          "Все сохраненные легитимные URL имеют HTTPS, www и корневой путь; тестовая метрика отражает сильные особенности формирования набора.",
+          "Оценка отражает только один публичный набор данных 2024 года; временное обобщение не проверено.",
+          "Разделение по зарегистрированному домену уменьшает пересечение сайтов, но не исключает общих кампаний, шаблонов и источников сбора.",
+          "HTTPS и длина URL могут отражать особенности сбора данных; высокая метрика не означает готовность к защите в промышленной среде.",
+          "Содержимое страниц, DNS, WHOIS, сертификаты и репутация не используются; легитимный URL может вести на взломанную страницу.",
+          "Выход sigmoid — оценка модели, специальная калибровка вероятностей не выполнялась.",
+          "Для исходных моделей 1 и 2 test не применялся к обучению, ранней остановке и выбору. Модель 3 разработана позднее; ее оценка на том же test является диагностической.",
+          "Использование модели не заменяет проверку специалистом; ложные пропуски и ложные срабатывания сохраняются."
+        ],
+        "model_files_sha256": {
+          "model1": "a82f5d066fb19ec7ee1f1a4f8c99f1e3f498d9c88e3b0a40c3afe67eefb7d7bf",
+          "model2": "b334ac4f78b06dcf01edb0df16279fe75508adc77bd34cd200e5a187ed3c4e1f",
+          "model3": "59a00b89e0a1087f9b0e66fdb97756ac045230bdc52d4d3568f58e6a0db6acdf"
+        },
+        "training_environment": {
+          "cpu": "Intel Core i7-10700KF @ 3.80GHz",
+          "physical_cores": 8,
+          "logical_processors": 16,
+          "OPENBLAS_NUM_THREADS": 2,
+          "OMP_NUM_THREADS": 2,
+          "python": "3.12.16",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "sklearn": "1.10.0",
+          "platform": "Windows-10-10.0.19045-SP0",
+          "accelerator": "CPU"
+        },
+        "original_validation_selected_model": "model2",
+        "model3_evaluation_status": "Повторно используемый диагностический набор; результат не является независимым подтверждением улучшения."
+      },
+      "seconds": 0.0003
+    },
+    {
+      "name": "Чтение метрик",
+      "status": "passed",
+      "details": {
+        "dataset": "UCI PhiUSIIL",
+        "task": "URL-only phishing classification",
+        "seed": 42,
+        "feature_count": 64,
+        "positive_class": "phishing",
+        "selection": {
+          "selected_model": "model2",
+          "criterion": "highest validation average precision (PR-AUC); validation loss as tie breaker",
+          "threshold": 0.5,
+          "test_used_for_selection": false,
+          "validation_scores": {
+            "model1": 0.998887833214102,
+            "model2": 0.998986830653422
+          }
+        },
+        "splits": {
+          "train": {
+            "rows": 159967,
+            "groups": 122852,
+            "phishing": 65642,
+            "legitimate": 94325
+          },
+          "validation": {
+            "rows": 37377,
+            "groups": 26325,
+            "phishing": 17221,
+            "legitimate": 20156
+          },
+          "test": {
+            "rows": 37542,
+            "groups": 26326,
+            "phishing": 17174,
+            "legitimate": 20368
+          }
+        },
+        "cross_validation": {
+          "method": "3-fold GroupKFold on a preselected training-only domain-group subset",
+          "subset_rows": 45000,
+          "subset_groups": 38235,
+          "seed": 42,
+          "epochs_per_fold": 8,
+          "note": "Reduced-budget exploratory comparison; no holdout validation or test rows used. Each fold fits its own scaler. Early stopping uses that fold validation.",
+          "models": {
+            "model1": {
+              "folds": [
+                {
+                  "fold": 1,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.18755189992953092,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.9964666666666666,
+                    "balanced_accuracy": 0.9953792463283899,
+                    "precision": 0.998287996956439,
+                    "recall": 0.9916855631141346,
+                    "f1": 0.9949758270926155,
+                    "roc_auc": 0.9978801934865416,
+                    "pr_auc": 0.9981562355390512,
+                    "log_loss": 0.02008288912475109,
+                    "brier_score": 0.00334317609667778,
+                    "specificity": 0.9990729295426453,
+                    "false_positive_rate": 0.000927070457354759,
+                    "false_negative_rate": 0.008314436885865457,
+                    "confusion_matrix": [
+                      [
+                        9699,
+                        9
+                      ],
+                      [
+                        44,
+                        5248
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9699,
+                    "fp": 9,
+                    "fn": 44,
+                    "tp": 5248
+                  }
+                },
+                {
+                  "fold": 2,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.1881197999464348,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.995,
+                    "balanced_accuracy": 0.9932886431944978,
+                    "precision": 0.9984790874524715,
+                    "recall": 0.9874036473021245,
+                    "f1": 0.9929104830324227,
+                    "roc_auc": 0.9967680223028892,
+                    "pr_auc": 0.9968909118954485,
+                    "log_loss": 0.02733975648880005,
+                    "brier_score": 0.004571446683257818,
+                    "specificity": 0.9991736390868712,
+                    "false_positive_rate": 0.000826360913128809,
+                    "false_negative_rate": 0.01259635269787554,
+                    "confusion_matrix": [
+                      [
+                        9673,
+                        8
+                      ],
+                      [
+                        67,
+                        5252
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9673,
+                    "fp": 8,
+                    "fn": 67,
+                    "tp": 5252
+                  }
+                },
+                {
+                  "fold": 3,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.18538809998426586,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.9954666666666667,
+                    "balanced_accuracy": 0.9940623145256958,
+                    "precision": 0.9979091427485269,
+                    "recall": 0.9892594686263426,
+                    "f1": 0.9935654806964421,
+                    "roc_auc": 0.9962862711704966,
+                    "pr_auc": 0.9964102607281351,
+                    "log_loss": 0.03011152520775795,
+                    "brier_score": 0.004561072681099176,
+                    "specificity": 0.998865160425049,
+                    "false_positive_rate": 0.0011348395749509956,
+                    "false_negative_rate": 0.010740531373657434,
+                    "confusion_matrix": [
+                      [
+                        9682,
+                        11
+                      ],
+                      [
+                        57,
+                        5250
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9682,
+                    "fp": 11,
+                    "fn": 57,
+                    "tp": 5250
+                  }
+                }
+              ],
+              "mean": {
+                "accuracy": 0.9956444444444444,
+                "precision": 0.9982254090524791,
+                "recall": 0.9894495596808673,
+                "f1": 0.99381726360716,
+                "roc_auc": 0.9969781623199757,
+                "pr_auc": 0.997152469387545
+              },
+              "std": {
+                "accuracy": 0.0007493206800038481,
+                "precision": 0.00029008132597631737,
+                "recall": 0.0021472777445042425,
+                "f1": 0.0010554418493411133,
+                "roc_auc": 0.0008174755087966743,
+                "pr_auc": 0.0009018959204598914
+              }
+            },
+            "model2": {
+              "folds": [
+                {
+                  "fold": 1,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.3652791000204161,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.9974666666666666,
+                    "balanced_accuracy": 0.9965815882732711,
+                    "precision": 0.9992398327632079,
+                    "recall": 0.9935752078609221,
+                    "f1": 0.9963994693954898,
+                    "roc_auc": 0.9985300167771177,
+                    "pr_auc": 0.9985494888938717,
+                    "log_loss": 0.01466045156121254,
+                    "brier_score": 0.002395921852439642,
+                    "specificity": 0.99958796868562,
+                    "false_positive_rate": 0.00041203131437989287,
+                    "false_negative_rate": 0.006424792139077854,
+                    "confusion_matrix": [
+                      [
+                        9704,
+                        4
+                      ],
+                      [
+                        34,
+                        5258
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9704,
+                    "fp": 4,
+                    "fn": 34,
+                    "tp": 5258
+                  }
+                },
+                {
+                  "fold": 2,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.3525339999468997,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.9954666666666667,
+                    "balanced_accuracy": 0.9936925311689948,
+                    "precision": 0.9996194100856327,
+                    "recall": 0.9875916525662719,
+                    "f1": 0.9935691318327974,
+                    "roc_auc": 0.9971175342067722,
+                    "pr_auc": 0.9971169376516382,
+                    "log_loss": 0.023260902613401413,
+                    "brier_score": 0.004138764925301075,
+                    "specificity": 0.9997934097717178,
+                    "false_positive_rate": 0.00020659022828220226,
+                    "false_negative_rate": 0.012408347433728144,
+                    "confusion_matrix": [
+                      [
+                        9679,
+                        2
+                      ],
+                      [
+                        66,
+                        5253
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9679,
+                    "fp": 2,
+                    "fn": 66,
+                    "tp": 5253
+                  }
+                },
+                {
+                  "fold": 3,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.3628784999018535,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.9959333333333333,
+                    "balanced_accuracy": 0.9942955051336634,
+                    "precision": 0.9998094512195121,
+                    "recall": 0.9886941775014132,
+                    "f1": 0.9942207484604453,
+                    "roc_auc": 0.9974202942721423,
+                    "pr_auc": 0.9974486674723089,
+                    "log_loss": 0.021414460614323616,
+                    "brier_score": 0.0038536707870662212,
+                    "specificity": 0.9998968327659136,
+                    "false_positive_rate": 0.00010316723408645414,
+                    "false_negative_rate": 0.011305822498586773,
+                    "confusion_matrix": [
+                      [
+                        9692,
+                        1
+                      ],
+                      [
+                        60,
+                        5247
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9692,
+                    "fp": 1,
+                    "fn": 60,
+                    "tp": 5247
+                  }
+                }
+              ],
+              "mean": {
+                "accuracy": 0.9962888888888889,
+                "precision": 0.9995562313561175,
+                "recall": 0.9899536793095357,
+                "f1": 0.9947297832295776,
+                "roc_auc": 0.9976892817520108,
+                "pr_auc": 0.9977050313392729
+              },
+              "std": {
+                "accuracy": 0.001046333988177152,
+                "precision": 0.00029001717248803687,
+                "recall": 0.003184413932662045,
+                "f1": 0.0014822415379539531,
+                "roc_auc": 0.0007436682399611855,
+                "pr_auc": 0.0007498950524038528
+              }
+            }
+          }
+        },
+        "models": {
+          "model1": {
+            "config": {
+              "id": "model1",
+              "name": "Базовая глубокая сеть",
+              "hidden": [
+                32,
+                16,
+                8
+              ],
+              "epochs": 25,
+              "learning_rate": 0.001,
+              "l2": 0.0001
+            },
+            "architecture": [
+              64,
+              32,
+              16,
+              8,
+              1
+            ],
+            "parameter_count": 2753,
+            "best_epoch": 11,
+            "best_validation_loss": 0.01580786146223545,
+            "training_seconds": 1.949776399997063,
+            "train": {
+              "rows": 159967,
+              "threshold": 0.5,
+              "accuracy": 0.9968806066251165,
+              "balanced_accuracy": 0.9962662511888026,
+              "precision": 0.9995552215456818,
+              "recall": 0.9928399500319917,
+              "f1": 0.9961862690399945,
+              "roc_auc": 0.9984491458794559,
+              "pr_auc": 0.9986346661575958,
+              "log_loss": 0.0161601509898901,
+              "brier_score": 0.0028977305628359318,
+              "specificity": 0.9996925523456136,
+              "false_positive_rate": 0.0003074476543864299,
+              "false_negative_rate": 0.007160049968008287,
+              "confusion_matrix": [
+                [
+                  94296,
+                  29
+                ],
+                [
+                  470,
+                  65172
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 94296,
+              "fp": 29,
+              "fn": 470,
+              "tp": 65172
+            },
+            "validation": {
+              "rows": 37377,
+              "threshold": 0.5,
+              "accuracy": 0.9971105225138455,
+              "balanced_accuracy": 0.9968812048323754,
+              "precision": 0.99976636878687,
+              "recall": 0.993960861738575,
+              "f1": 0.9968551627744453,
+              "roc_auc": 0.9984885041441867,
+              "pr_auc": 0.998887833214102,
+              "log_loss": 0.01580786146223545,
+              "brier_score": 0.002799783833324909,
+              "specificity": 0.9998015479261758,
+              "false_positive_rate": 0.00019845207382417147,
+              "false_negative_rate": 0.006039138261425004,
+              "confusion_matrix": [
+                [
+                  20152,
+                  4
+                ],
+                [
+                  104,
+                  17117
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 20152,
+              "fp": 4,
+              "fn": 104,
+              "tp": 17117
+            },
+            "test": {
+              "rows": 37542,
+              "threshold": 0.5,
+              "accuracy": 0.9973096798252624,
+              "balanced_accuracy": 0.9970869013528278,
+              "precision": 0.9996488147497805,
+              "recall": 0.9944683824385699,
+              "f1": 0.9970518695817158,
+              "roc_auc": 0.9984448386213984,
+              "pr_auc": 0.998813278815085,
+              "log_loss": 0.015008426271378994,
+              "brier_score": 0.002534936647862196,
+              "specificity": 0.9997054202670856,
+              "false_positive_rate": 0.0002945797329143755,
+              "false_negative_rate": 0.005531617561430069,
+              "confusion_matrix": [
+                [
+                  20362,
+                  6
+                ],
+                [
+                  95,
+                  17079
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 20362,
+              "fp": 6,
+              "fn": 95,
+              "tp": 17079
+            },
+            "train_test_accuracy_gap": -0.0004290732001459574,
+            "validation_test_accuracy_gap": -0.00019915731141695314
+          },
+          "model2": {
+            "config": {
+              "id": "model2",
+              "name": "Расширенная глубокая сеть",
+              "hidden": [
+                96,
+                48,
+                24
+              ],
+              "epochs": 35,
+              "learning_rate": 0.0007,
+              "l2": 0.0003
+            },
+            "architecture": [
+              64,
+              96,
+              48,
+              24,
+              1
+            ],
+            "parameter_count": 12097,
+            "best_epoch": 14,
+            "best_validation_loss": 0.015636418014764786,
+            "training_seconds": 4.186652999953367,
+            "train": {
+              "rows": 159967,
+              "threshold": 0.5,
+              "accuracy": 0.9969368682290722,
+              "balanced_accuracy": 0.9963070098250286,
+              "precision": 0.999739207805357,
+              "recall": 0.9927942475853874,
+              "f1": 0.9962546243923319,
+              "roc_auc": 0.9985149399598088,
+              "pr_auc": 0.9986890430760749,
+              "log_loss": 0.01595674827694893,
+              "brier_score": 0.002869199961423874,
+              "specificity": 0.99981977206467,
+              "false_positive_rate": 0.00018022793532997616,
+              "false_negative_rate": 0.007205752414612595,
+              "confusion_matrix": [
+                [
+                  94308,
+                  17
+                ],
+                [
+                  473,
+                  65169
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 94308,
+              "fp": 17,
+              "fn": 473,
+              "tp": 65169
+            },
+            "validation": {
+              "rows": 37377,
+              "threshold": 0.5,
+              "accuracy": 0.9970837680926773,
+              "balanced_accuracy": 0.9968521705138109,
+              "precision": 0.999766355140187,
+              "recall": 0.9939027931014459,
+              "f1": 0.9968259514865613,
+              "roc_auc": 0.9986934369383532,
+              "pr_auc": 0.998986830653422,
+              "log_loss": 0.015636418014764786,
+              "brier_score": 0.0028437627479434013,
+              "specificity": 0.9998015479261758,
+              "false_positive_rate": 0.00019845207382417147,
+              "false_negative_rate": 0.006097206898554091,
+              "confusion_matrix": [
+                [
+                  20152,
+                  4
+                ],
+                [
+                  105,
+                  17116
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 20152,
+              "fp": 4,
+              "fn": 105,
+              "tp": 17116
+            },
+            "test": {
+              "rows": 37542,
+              "threshold": 0.5,
+              "accuracy": 0.9972564061584359,
+              "balanced_accuracy": 0.9970149774028608,
+              "precision": 0.9998243251156527,
+              "recall": 0.9941772446721788,
+              "f1": 0.9969927885317217,
+              "roc_auc": 0.9984645484537863,
+              "pr_auc": 0.9988395500500395,
+              "log_loss": 0.015141256153583527,
+              "brier_score": 0.0025501446798443794,
+              "specificity": 0.9998527101335428,
+              "false_positive_rate": 0.00014728986645718776,
+              "false_negative_rate": 0.005822755327821125,
+              "confusion_matrix": [
+                [
+                  20365,
+                  3
+                ],
+                [
+                  100,
+                  17074
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 20365,
+              "fp": 3,
+              "fn": 100,
+              "tp": 17074
+            },
+            "train_test_accuracy_gap": -0.000319537929363678,
+            "validation_test_accuracy_gap": -0.0001726380657586235
+          },
+          "model3": {
+            "config": {
+              "id": "model3",
+              "name": "Доменная модель без признаков формы URL",
+              "hidden": [
+                32,
+                16,
+                8
+              ],
+              "epochs": 25,
+              "learning_rate": 0.001,
+              "l2": 0.0001,
+              "feature_mode": "canonical_hostname"
+            },
+            "architecture": [
+              64,
+              32,
+              16,
+              8,
+              1
+            ],
+            "parameter_count": 2753,
+            "nonconstant_training_features": 34,
+            "best_epoch": 23,
+            "best_validation_loss": 0.3725980520248413,
+            "training_seconds": 2.9651254999917,
+            "train": {
+              "rows": 159967,
+              "threshold": 0.5,
+              "accuracy": 0.8328405233579426,
+              "balanced_accuracy": 0.8070714751621637,
+              "precision": 0.9036649649275723,
+              "recall": 0.6633557783126657,
+              "f1": 0.7650841620690867,
+              "roc_auc": 0.875252116200128,
+              "pr_auc": 0.8788982138098618,
+              "log_loss": 0.38375791907310486,
+              "brier_score": 0.1230556070804596,
+              "specificity": 0.9507871720116619,
+              "false_positive_rate": 0.04921282798833819,
+              "false_negative_rate": 0.3366442216873343,
+              "confusion_matrix": [
+                [
+                  89683,
+                  4642
+                ],
+                [
+                  22098,
+                  43544
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 89683,
+              "fp": 4642,
+              "fn": 22098,
+              "tp": 43544
+            },
+            "validation": {
+              "rows": 37377,
+              "threshold": 0.5,
+              "accuracy": 0.8366642587687615,
+              "balanced_accuracy": 0.8274298979083294,
+              "precision": 0.916891689168917,
+              "recall": 0.7098310202659543,
+              "f1": 0.8001832880568193,
+              "roc_auc": 0.89183135407707,
+              "pr_auc": 0.9082465659259089,
+              "log_loss": 0.3725980520248413,
+              "brier_score": 0.12015572190284729,
+              "specificity": 0.9450287755507045,
+              "false_positive_rate": 0.054971224449295496,
+              "false_negative_rate": 0.29016897973404565,
+              "confusion_matrix": [
+                [
+                  19048,
+                  1108
+                ],
+                [
+                  4997,
+                  12224
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 19048,
+              "fp": 1108,
+              "fn": 4997,
+              "tp": 12224
+            },
+            "test": {
+              "rows": 37542,
+              "threshold": 0.5,
+              "accuracy": 0.8423099461935966,
+              "balanced_accuracy": 0.8325132285865543,
+              "precision": 0.9203645599880472,
+              "recall": 0.7173634563875626,
+              "f1": 0.806282722513089,
+              "roc_auc": 0.8903123913950928,
+              "pr_auc": 0.9079697620593861,
+              "log_loss": 0.3661990165710449,
+              "brier_score": 0.11655523627996445,
+              "specificity": 0.947663000785546,
+              "false_positive_rate": 0.05233699921445405,
+              "false_negative_rate": 0.2826365436124374,
+              "confusion_matrix": [
+                [
+                  19302,
+                  1066
+                ],
+                [
+                  4854,
+                  12320
+                ]
+              ],
+              "confusion_labels": [
+                "legitimate",
+                "phishing"
+              ],
+              "positive_class": "phishing",
+              "tn": 19302,
+              "fp": 1066,
+              "fn": 4854,
+              "tp": 12320
+            },
+            "train_test_accuracy_gap": -0.009469422835653996,
+            "validation_test_accuracy_gap": -0.005645687424835066
+          }
+        },
+        "completed_at_utc": "2026-12-12T09:26:28.026287+00:00",
+        "total_training_seconds": 9.576377999968827,
+        "environment": {
+          "python": "3.12.16",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "sklearn": "1.10.0",
+          "platform": "Windows-10-10.0.19045-SP0"
+        },
+        "engineering_default": "model3",
+        "model3_evaluation_status": "Повторно используемый диагностический набор; результат не является независимым подтверждением улучшения.",
+        "model3_cross_validation": {
+          "method": "3-fold GroupKFold on a preselected training-only domain-group subset",
+          "subset_rows": 45000,
+          "subset_groups": 38235,
+          "seed": 42,
+          "epochs_per_fold": 8,
+          "note": "Reduced-budget exploratory comparison; no holdout validation or test rows used. Each fold fits its own scaler. Early stopping uses that fold validation.",
+          "models": {
+            "model3": {
+              "folds": [
+                {
+                  "fold": 1,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 7,
+                  "training_seconds": 0.19052549998741597,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.7987333333333333,
+                    "balanced_accuracy": 0.7368919618389864,
+                    "precision": 0.8440811383590675,
+                    "recall": 0.526832955404384,
+                    "f1": 0.6487492728330425,
+                    "roc_auc": 0.8186042454797238,
+                    "pr_auc": 0.7894668053258282,
+                    "log_loss": 0.4438890814781189,
+                    "brier_score": 0.1436534970998764,
+                    "specificity": 0.9469509682735888,
+                    "false_positive_rate": 0.053049031726411205,
+                    "false_negative_rate": 0.47316704459561604,
+                    "confusion_matrix": [
+                      [
+                        9193,
+                        515
+                      ],
+                      [
+                        2504,
+                        2788
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9193,
+                    "fp": 515,
+                    "fn": 2504,
+                    "tp": 2788
+                  }
+                },
+                {
+                  "fold": 2,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.19402970001101494,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.7958666666666666,
+                    "balanced_accuracy": 0.7413889423425083,
+                    "precision": 0.810283200439923,
+                    "recall": 0.5540515134423764,
+                    "f1": 0.6581062974542207,
+                    "roc_auc": 0.824209397664808,
+                    "pr_auc": 0.7941039296299159,
+                    "log_loss": 0.44415634870529175,
+                    "brier_score": 0.14390625059604645,
+                    "specificity": 0.9287263712426402,
+                    "false_positive_rate": 0.07127362875735978,
+                    "false_negative_rate": 0.4459484865576236,
+                    "confusion_matrix": [
+                      [
+                        8991,
+                        690
+                      ],
+                      [
+                        2372,
+                        2947
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 8991,
+                    "fp": 690,
+                    "fn": 2372,
+                    "tp": 2947
+                  }
+                },
+                {
+                  "fold": 3,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.19318900001235306,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.7842666666666667,
+                    "balanced_accuracy": 0.716435438510608,
+                    "precision": 0.837186584174536,
+                    "recall": 0.4844544940644432,
+                    "f1": 0.6137502984005729,
+                    "roc_auc": 0.8220670709103761,
+                    "pr_auc": 0.7827353974951095,
+                    "log_loss": 0.4563120901584625,
+                    "brier_score": 0.14867421984672546,
+                    "specificity": 0.9484163829567729,
+                    "false_positive_rate": 0.05158361704322707,
+                    "false_negative_rate": 0.5155455059355568,
+                    "confusion_matrix": [
+                      [
+                        9193,
+                        500
+                      ],
+                      [
+                        2736,
+                        2571
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9193,
+                    "fp": 500,
+                    "fn": 2736,
+                    "tp": 2571
+                  }
+                }
+              ],
+              "mean": {
+                "accuracy": 0.7929555555555554,
+                "precision": 0.8305169743245088,
+                "recall": 0.5217796543037344,
+                "f1": 0.6402019562292788,
+                "roc_auc": 0.8216269046849692,
+                "pr_auc": 0.7887687108169512
+              },
+              "std": {
+                "accuracy": 0.007660093800798829,
+                "precision": 0.017858833208254994,
+                "recall": 0.03507261275672901,
+                "f1": 0.023380678537106913,
+                "roc_auc": 0.00282838160154892,
+                "pr_auc": 0.0057163259776297866
+              }
+            }
+          }
+        },
+        "model3_total_seconds": 22.57502019999083
+      },
+      "seconds": 0.000524
+    },
+    {
+      "name": "Чтение model3",
+      "status": "passed",
+      "details": {
+        "stage": "post-hoc engineering correction after original holdout results were inspected",
+        "selection_reason_ru": "Устранение зависимости от www, схемы, пути и запроса; не максимизация метрики на уже просмотренном test.",
+        "test_status_ru": "Повторно используемый диагностический набор; результат не является независимым подтверждением улучшения.",
+        "configuration_search_performed": false,
+        "original_models_retrained": false,
+        "result": {
+          "config": {
+            "id": "model3",
+            "name": "Доменная модель без признаков формы URL",
+            "hidden": [
+              32,
+              16,
+              8
+            ],
+            "epochs": 25,
+            "learning_rate": 0.001,
+            "l2": 0.0001,
+            "feature_mode": "canonical_hostname"
+          },
+          "architecture": [
+            64,
+            32,
+            16,
+            8,
+            1
+          ],
+          "parameter_count": 2753,
+          "nonconstant_training_features": 34,
+          "best_epoch": 23,
+          "best_validation_loss": 0.3725980520248413,
+          "training_seconds": 2.9651254999917,
+          "train": {
+            "rows": 159967,
+            "threshold": 0.5,
+            "accuracy": 0.8328405233579426,
+            "balanced_accuracy": 0.8070714751621637,
+            "precision": 0.9036649649275723,
+            "recall": 0.6633557783126657,
+            "f1": 0.7650841620690867,
+            "roc_auc": 0.875252116200128,
+            "pr_auc": 0.8788982138098618,
+            "log_loss": 0.38375791907310486,
+            "brier_score": 0.1230556070804596,
+            "specificity": 0.9507871720116619,
+            "false_positive_rate": 0.04921282798833819,
+            "false_negative_rate": 0.3366442216873343,
+            "confusion_matrix": [
+              [
+                89683,
+                4642
+              ],
+              [
+                22098,
+                43544
+              ]
+            ],
+            "confusion_labels": [
+              "legitimate",
+              "phishing"
+            ],
+            "positive_class": "phishing",
+            "tn": 89683,
+            "fp": 4642,
+            "fn": 22098,
+            "tp": 43544
+          },
+          "validation": {
+            "rows": 37377,
+            "threshold": 0.5,
+            "accuracy": 0.8366642587687615,
+            "balanced_accuracy": 0.8274298979083294,
+            "precision": 0.916891689168917,
+            "recall": 0.7098310202659543,
+            "f1": 0.8001832880568193,
+            "roc_auc": 0.89183135407707,
+            "pr_auc": 0.9082465659259089,
+            "log_loss": 0.3725980520248413,
+            "brier_score": 0.12015572190284729,
+            "specificity": 0.9450287755507045,
+            "false_positive_rate": 0.054971224449295496,
+            "false_negative_rate": 0.29016897973404565,
+            "confusion_matrix": [
+              [
+                19048,
+                1108
+              ],
+              [
+                4997,
+                12224
+              ]
+            ],
+            "confusion_labels": [
+              "legitimate",
+              "phishing"
+            ],
+            "positive_class": "phishing",
+            "tn": 19048,
+            "fp": 1108,
+            "fn": 4997,
+            "tp": 12224
+          },
+          "test": {
+            "rows": 37542,
+            "threshold": 0.5,
+            "accuracy": 0.8423099461935966,
+            "balanced_accuracy": 0.8325132285865543,
+            "precision": 0.9203645599880472,
+            "recall": 0.7173634563875626,
+            "f1": 0.806282722513089,
+            "roc_auc": 0.8903123913950928,
+            "pr_auc": 0.9079697620593861,
+            "log_loss": 0.3661990165710449,
+            "brier_score": 0.11655523627996445,
+            "specificity": 0.947663000785546,
+            "false_positive_rate": 0.05233699921445405,
+            "false_negative_rate": 0.2826365436124374,
+            "confusion_matrix": [
+              [
+                19302,
+                1066
+              ],
+              [
+                4854,
+                12320
+              ]
+            ],
+            "confusion_labels": [
+              "legitimate",
+              "phishing"
+            ],
+            "positive_class": "phishing",
+            "tn": 19302,
+            "fp": 1066,
+            "fn": 4854,
+            "tp": 12320
+          },
+          "train_test_accuracy_gap": -0.009469422835653996,
+          "validation_test_accuracy_gap": -0.005645687424835066
+        },
+        "cross_validation": {
+          "method": "3-fold GroupKFold on a preselected training-only domain-group subset",
+          "subset_rows": 45000,
+          "subset_groups": 38235,
+          "seed": 42,
+          "epochs_per_fold": 8,
+          "note": "Reduced-budget exploratory comparison; no holdout validation or test rows used. Each fold fits its own scaler. Early stopping uses that fold validation.",
+          "models": {
+            "model3": {
+              "folds": [
+                {
+                  "fold": 1,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 7,
+                  "training_seconds": 0.19052549998741597,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.7987333333333333,
+                    "balanced_accuracy": 0.7368919618389864,
+                    "precision": 0.8440811383590675,
+                    "recall": 0.526832955404384,
+                    "f1": 0.6487492728330425,
+                    "roc_auc": 0.8186042454797238,
+                    "pr_auc": 0.7894668053258282,
+                    "log_loss": 0.4438890814781189,
+                    "brier_score": 0.1436534970998764,
+                    "specificity": 0.9469509682735888,
+                    "false_positive_rate": 0.053049031726411205,
+                    "false_negative_rate": 0.47316704459561604,
+                    "confusion_matrix": [
+                      [
+                        9193,
+                        515
+                      ],
+                      [
+                        2504,
+                        2788
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9193,
+                    "fp": 515,
+                    "fn": 2504,
+                    "tp": 2788
+                  }
+                },
+                {
+                  "fold": 2,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.19402970001101494,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.7958666666666666,
+                    "balanced_accuracy": 0.7413889423425083,
+                    "precision": 0.810283200439923,
+                    "recall": 0.5540515134423764,
+                    "f1": 0.6581062974542207,
+                    "roc_auc": 0.824209397664808,
+                    "pr_auc": 0.7941039296299159,
+                    "log_loss": 0.44415634870529175,
+                    "brier_score": 0.14390625059604645,
+                    "specificity": 0.9287263712426402,
+                    "false_positive_rate": 0.07127362875735978,
+                    "false_negative_rate": 0.4459484865576236,
+                    "confusion_matrix": [
+                      [
+                        8991,
+                        690
+                      ],
+                      [
+                        2372,
+                        2947
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 8991,
+                    "fp": 690,
+                    "fn": 2372,
+                    "tp": 2947
+                  }
+                },
+                {
+                  "fold": 3,
+                  "training_rows": 30000,
+                  "validation_rows": 15000,
+                  "best_epoch": 8,
+                  "training_seconds": 0.19318900001235306,
+                  "metrics": {
+                    "rows": 15000,
+                    "threshold": 0.5,
+                    "accuracy": 0.7842666666666667,
+                    "balanced_accuracy": 0.716435438510608,
+                    "precision": 0.837186584174536,
+                    "recall": 0.4844544940644432,
+                    "f1": 0.6137502984005729,
+                    "roc_auc": 0.8220670709103761,
+                    "pr_auc": 0.7827353974951095,
+                    "log_loss": 0.4563120901584625,
+                    "brier_score": 0.14867421984672546,
+                    "specificity": 0.9484163829567729,
+                    "false_positive_rate": 0.05158361704322707,
+                    "false_negative_rate": 0.5155455059355568,
+                    "confusion_matrix": [
+                      [
+                        9193,
+                        500
+                      ],
+                      [
+                        2736,
+                        2571
+                      ]
+                    ],
+                    "confusion_labels": [
+                      "legitimate",
+                      "phishing"
+                    ],
+                    "positive_class": "phishing",
+                    "tn": 9193,
+                    "fp": 500,
+                    "fn": 2736,
+                    "tp": 2571
+                  }
+                }
+              ],
+              "mean": {
+                "accuracy": 0.7929555555555554,
+                "precision": 0.8305169743245088,
+                "recall": 0.5217796543037344,
+                "f1": 0.6402019562292788,
+                "roc_auc": 0.8216269046849692,
+                "pr_auc": 0.7887687108169512
+              },
+              "std": {
+                "accuracy": 0.007660093800798829,
+                "precision": 0.017858833208254994,
+                "recall": 0.03507261275672901,
+                "f1": 0.023380678537106913,
+                "roc_auc": 0.00282838160154892,
+                "pr_auc": 0.0057163259776297866
+              }
+            }
+          }
+        },
+        "variant_invariance_passed": true,
+        "probes": [
+          {
+            "url": "https://docs.python.org/3/library/sqlite3.html",
+            "canonical": "https://docs.python.org/",
+            "probability": 0.46950066089630127,
+            "ground_truth": null,
+            "network_requested": false
+          },
+          {
+            "url": "https://docs.python.org/",
+            "canonical": "https://docs.python.org/",
+            "probability": 0.46950066089630127,
+            "ground_truth": null,
+            "network_requested": false
+          },
+          {
+            "url": "https://www.docs.python.org/",
+            "canonical": "https://docs.python.org/",
+            "probability": 0.46950066089630127,
+            "ground_truth": null,
+            "network_requested": false
+          },
+          {
+            "url": "https://numpy.org/doc/stable/",
+            "canonical": "https://numpy.org/",
+            "probability": 0.04728298634290695,
+            "ground_truth": null,
+            "network_requested": false
+          },
+          {
+            "url": "https://numpy.org/",
+            "canonical": "https://numpy.org/",
+            "probability": 0.04728298634290695,
+            "ground_truth": null,
+            "network_requested": false
+          },
+          {
+            "url": "https://www.numpy.org/",
+            "canonical": "https://numpy.org/",
+            "probability": 0.04728298634290695,
+            "ground_truth": null,
+            "network_requested": false
+          },
+          {
+            "url": "https://example.com/a?x=1",
+            "canonical": "https://example.com/",
+            "probability": 0.17059151828289032,
+            "ground_truth": null,
+            "network_requested": false
+          },
+          {
+            "url": "https://example.com/",
+            "canonical": "https://example.com/",
+            "probability": 0.17059151828289032,
+            "ground_truth": null,
+            "network_requested": false
+          },
+          {
+            "url": "https://www.example.com/",
+            "canonical": "https://example.com/",
+            "probability": 0.17059151828289032,
+            "ground_truth": null,
+            "network_requested": false
+          }
+        ],
+        "total_seconds": 22.57502019999083,
+        "completed_at_utc": "2026-12-12T09:33:31.477346+00:00",
+        "domain_feature_sha256": "ac3c0841f71921bb029176b8c43e4574256837ec6c9b15bcec3b2cdd8d5feedd"
+      },
+      "seconds": 0.000338
+    },
+    {
+      "name": "SHA-256 артефактов",
+      "status": "passed",
+      "details": {
+        "sha256": {
+          "data/raw/phiusiil.zip": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+          "data/raw/PhiUSIIL_Phishing_URL_Dataset.csv": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+          "data/processed/url_features.csv.gz": "5a34e9c953497d00427406780571ec716259396930f18c68b77ef58a6c3daa43",
+          "data/processed/domain_features.npz": "ac3c0841f71921bb029176b8c43e4574256837ec6c9b15bcec3b2cdd8d5feedd",
+          "models/model1.npz": "a82f5d066fb19ec7ee1f1a4f8c99f1e3f498d9c88e3b0a40c3afe67eefb7d7bf",
+          "models/model2.npz": "b334ac4f78b06dcf01edb0df16279fe75508adc77bd34cd200e5a187ed3c4e1f",
+          "models/model3.npz": "59a00b89e0a1087f9b0e66fdb97756ac045230bdc52d4d3568f58e6a0db6acdf",
+          "models/selected.npz": "59a00b89e0a1087f9b0e66fdb97756ac045230bdc52d4d3568f58e6a0db6acdf",
+          "data/processed/dataset.npz": "0e833c71a476cf567516987c776e89e2a518c807413b1995ac99cd799a674e03"
+        },
+        "dataset_npz_note_ru": "Хеш dataset.npz измерен сейчас; независимый эталон в manifest отсутствует. Содержимое сверяется с CSV.",
+        "original_models_note_ru": "model1/model2 совпали с хешами, сохраненными в metadata. Отдельной независимой временной аттестации хешей до model3 нет."
+      },
+      "seconds": 0.197898
+    },
+    {
+      "name": "Массивы и разбиение",
+      "status": "passed",
+      "details": {
+        "splits": {
+          "train": {
+            "rows": 159967,
+            "groups": 122852,
+            "phishing": 65642,
+            "legitimate": 94325
+          },
+          "validation": {
+            "rows": 37377,
+            "groups": 26325,
+            "phishing": 17221,
+            "legitimate": 20156
+          },
+          "test": {
+            "rows": 37542,
+            "groups": 26326,
+            "phishing": 17174,
+            "legitimate": 20368
+          }
+        },
+        "full_coverage": true,
+        "row_overlap": 0,
+        "domain_overlap": 0,
+        "feature_shape": [
+          234886,
+          64
+        ],
+        "domain_feature_shape": [
+          234886,
+          64
+        ]
+      },
+      "seconds": 0.555894
+    },
+    {
+      "name": "Источник, очистка и семантика цели",
+      "status": "passed",
+      "details": {
+        "source_rows": 235795,
+        "source_columns": 56,
+        "cleaning": {
+          "invalid_rows": 10,
+          "conflicting_label_rows_removed": 2,
+          "duplicate_normalized_urls_removed": 897,
+          "retained_rows": 234886
+        },
+        "every_target_checked": 234886,
+        "source_to_target": "target = 1 - source_label",
+        "feature_csv_matches_npz": true
+      },
+      "seconds": 6.46456
+    },
+    {
+      "name": "Повторное вычисление доменных групп",
+      "status": "passed",
+      "details": {
+        "rows_recomputed": 234886,
+        "psl_mode": "offline bundled ICANN, private domains excluded"
+      },
+      "seconds": 1.130782
+    },
+    {
+      "name": "Согласованность выбора и metadata",
+      "status": "passed",
+      "details": {
+        "original_validation_selected_model": "model2",
+        "engineering_default": "model3",
+        "model3_evaluation": "post_hoc_diagnostic",
+        "default_test_metrics_consistent": true
+      },
+      "seconds": 0.000851
+    },
+    {
+      "name": "Перезагрузка и метрики model1",
+      "status": "passed",
+      "details": {
+        "weights": {
+          "parameter_count": 2753,
+          "arrays": {
+            "sizes": [
+              5
+            ],
+            "mean": [
+              64
+            ],
+            "scale": [
+              64
+            ],
+            "seed": [
+              1
+            ],
+            "w0": [
+              64,
+              32
+            ],
+            "b0": [
+              1,
+              32
+            ],
+            "w1": [
+              32,
+              16
+            ],
+            "b1": [
+              1,
+              16
+            ],
+            "w2": [
+              16,
+              8
+            ],
+            "b2": [
+              1,
+              8
+            ],
+            "w3": [
+              8,
+              1
+            ],
+            "b3": [
+              1,
+              1
+            ]
+          }
+        },
+        "train_only_scaler_reproduced": true,
+        "splits": {
+          "train": {
+            "maximum_absolute_metric_difference": 0.0,
+            "independent": {
+              "confusion_matrix": [
+                [
+                  94296,
+                  29
+                ],
+                [
+                  470,
+                  65172
+                ]
+              ],
+              "tn": 94296,
+              "fp": 29,
+              "fn": 470,
+              "tp": 65172,
+              "accuracy": 0.9968806066251165,
+              "precision": 0.9995552215456818,
+              "recall": 0.9928399500319917,
+              "f1": 0.9961862690399945
+            }
+          },
+          "validation": {
+            "maximum_absolute_metric_difference": 0.0,
+            "independent": {
+              "confusion_matrix": [
+                [
+                  20152,
+                  4
+                ],
+                [
+                  104,
+                  17117
+                ]
+              ],
+              "tn": 20152,
+              "fp": 4,
+              "fn": 104,
+              "tp": 17117,
+              "accuracy": 0.9971105225138455,
+              "precision": 0.99976636878687,
+              "recall": 0.993960861738575,
+              "f1": 0.9968551627744453
+            }
+          },
+          "test": {
+            "maximum_absolute_metric_difference": 0.0,
+            "independent": {
+              "confusion_matrix": [
+                [
+                  20362,
+                  6
+                ],
+                [
+                  95,
+                  17079
+                ]
+              ],
+              "tn": 20362,
+              "fp": 6,
+              "fn": 95,
+              "tp": 17079,
+              "accuracy": 0.9973096798252624,
+              "precision": 0.9996488147497805,
+              "recall": 0.9944683824385699,
+              "f1": 0.9970518695817158
+            }
+          }
+        }
+      },
+      "seconds": 0.911211
+    },
+    {
+      "name": "Перезагрузка и метрики model2",
+      "status": "passed",
+      "details": {
+        "weights": {
+          "parameter_count": 12097,
+          "arrays": {
+            "sizes": [
+              5
+            ],
+            "mean": [
+              64
+            ],
+            "scale": [
+              64
+            ],
+            "seed": [
+              1
+            ],
+            "w0": [
+              64,
+              96
+            ],
+            "b0": [
+              1,
+              96
+            ],
+            "w1": [
+              96,
+              48
+            ],
+            "b1": [
+              1,
+              48
+            ],
+            "w2": [
+              48,
+              24
+            ],
+            "b2": [
+              1,
+              24
+            ],
+            "w3": [
+              24,
+              1
+            ],
+            "b3": [
+              1,
+              1
+            ]
+          }
+        },
+        "train_only_scaler_reproduced": true,
+        "splits": {
+          "train": {
+            "maximum_absolute_metric_difference": 0.0,
+            "independent": {
+              "confusion_matrix": [
+                [
+                  94308,
+                  17
+                ],
+                [
+                  473,
+                  65169
+                ]
+              ],
+              "tn": 94308,
+              "fp": 17,
+              "fn": 473,
+              "tp": 65169,
+              "accuracy": 0.9969368682290722,
+              "precision": 0.999739207805357,
+              "recall": 0.9927942475853874,
+              "f1": 0.9962546243923319
+            }
+          },
+          "validation": {
+            "maximum_absolute_metric_difference": 0.0,
+            "independent": {
+              "confusion_matrix": [
+                [
+                  20152,
+                  4
+                ],
+                [
+                  105,
+                  17116
+                ]
+              ],
+              "tn": 20152,
+              "fp": 4,
+              "fn": 105,
+              "tp": 17116,
+              "accuracy": 0.9970837680926773,
+              "precision": 0.999766355140187,
+              "recall": 0.9939027931014459,
+              "f1": 0.9968259514865613
+            }
+          },
+          "test": {
+            "maximum_absolute_metric_difference": 0.0,
+            "independent": {
+              "confusion_matrix": [
+                [
+                  20365,
+                  3
+                ],
+                [
+                  100,
+                  17074
+                ]
+              ],
+              "tn": 20365,
+              "fp": 3,
+              "fn": 100,
+              "tp": 17074,
+              "accuracy": 0.9972564061584359,
+              "precision": 0.9998243251156527,
+              "recall": 0.9941772446721788,
+              "f1": 0.9969927885317217
+            }
+          }
+        }
+      },
+      "seconds": 0.381757
+    },
+    {
+      "name": "Перезагрузка и метрики model3",
+      "status": "passed",
+      "details": {
+        "weights": {
+          "parameter_count": 2753,
+          "arrays": {
+            "sizes": [
+              5
+            ],
+            "mean": [
+              64
+            ],
+            "scale": [
+              64
+            ],
+            "seed": [
+              1
+            ],
+            "w0": [
+              64,
+              32
+            ],
+            "b0": [
+              1,
+              32
+            ],
+            "w1": [
+              32,
+              16
+            ],
+            "b1": [
+              1,
+              16
+            ],
+            "w2": [
+              16,
+              8
+            ],
+            "b2": [
+              1,
+              8
+            ],
+            "w3": [
+              8,
+              1
+            ],
+            "b3": [
+              1,
+              1
+            ]
+          }
+        },
+        "train_only_scaler_reproduced": true,
+        "splits": {
+          "train": {
+            "maximum_absolute_metric_difference": 0.0,
+            "independent": {
+              "confusion_matrix": [
+                [
+                  89683,
+                  4642
+                ],
+                [
+                  22098,
+                  43544
+                ]
+              ],
+              "tn": 89683,
+              "fp": 4642,
+              "fn": 22098,
+              "tp": 43544,
+              "accuracy": 0.8328405233579426,
+              "precision": 0.9036649649275723,
+              "recall": 0.6633557783126657,
+              "f1": 0.7650841620690867
+            }
+          },
+          "validation": {
+            "maximum_absolute_metric_difference": 0.0,
+            "independent": {
+              "confusion_matrix": [
+                [
+                  19048,
+                  1108
+                ],
+                [
+                  4997,
+                  12224
+                ]
+              ],
+              "tn": 19048,
+              "fp": 1108,
+              "fn": 4997,
+              "tp": 12224,
+              "accuracy": 0.8366642587687615,
+              "precision": 0.916891689168917,
+              "recall": 0.7098310202659543,
+              "f1": 0.8001832880568193
+            }
+          },
+          "test": {
+            "maximum_absolute_metric_difference": 0.0,
+            "independent": {
+              "confusion_matrix": [
+                [
+                  19302,
+                  1066
+                ],
+                [
+                  4854,
+                  12320
+                ]
+              ],
+              "tn": 19302,
+              "fp": 1066,
+              "fn": 4854,
+              "tp": 12320,
+              "accuracy": 0.8423099461935966,
+              "precision": 0.9203645599880472,
+              "recall": 0.7173634563875626,
+              "f1": 0.806282722513089
+            }
+          }
+        }
+      },
+      "seconds": 0.278998
+    },
+    {
+      "name": "Признаки и инвариантность model3",
+      "status": "passed",
+      "details": {
+        "feature_rows_recomputed": 257,
+        "model3_variant_invariance": true,
+        "probes": [
+          {
+            "host": "example.com",
+            "probabilities": [
+              0.17059151828289032,
+              0.17059151828289032,
+              0.17059151828289032
+            ],
+            "network_requested": false
+          },
+          {
+            "host": "docs.python.org",
+            "probabilities": [
+              0.46950066089630127,
+              0.46950066089630127,
+              0.46950066089630127
+            ],
+            "network_requested": false
+          },
+          {
+            "host": "numpy.org",
+            "probabilities": [
+              0.04728298634290695,
+              0.04728298634290695,
+              0.04728298634290695
+            ],
+            "network_requested": false
+          }
+        ]
+      },
+      "seconds": 0.094159
+    },
+    {
+      "name": "Задержка одиночного прогноза",
+      "status": "passed",
+      "details": {
+        "models": {
+          "model1": {
+            "warmup_calls": 10,
+            "measured_calls": 100,
+            "median_ms": 0.1327,
+            "p95_ms": 0.14451499999999998,
+            "min_ms": 0.1298,
+            "max_ms": 0.188
+          },
+          "model2": {
+            "warmup_calls": 10,
+            "measured_calls": 100,
+            "median_ms": 0.13395,
+            "p95_ms": 0.14630500000000002,
+            "min_ms": 0.1306,
+            "max_ms": 0.1751
+          },
+          "model3": {
+            "warmup_calls": 10,
+            "measured_calls": 100,
+            "median_ms": 0.18315,
+            "p95_ms": 0.21317999999999995,
+            "min_ms": 0.18,
+            "max_ms": 0.2819
+          }
+        },
+        "scope_ru": "Один вызов ModelService.predict: нормализация, признаки, сеть и результат. Веб-запрос, SQLite и загрузка весов не включены.",
+        "network_access_blocked": true
+      },
+      "seconds": 0.056332
+    },
+    {
+      "name": "Схема SQLite в памяти",
+      "status": "passed",
+      "details": {
+        "tables": [
+          "analyses",
+          "analysis_features",
+          "audit_events",
+          "batches",
+          "export_events",
+          "favorites",
+          "feedback",
+          "login_attempts",
+          "roles",
+          "training_jobs",
+          "user_roles",
+          "user_settings",
+          "users"
+        ],
+        "table_count": 13,
+        "constraints_rejected_invalid_data": [
+          "foreign_key",
+          "active_check",
+          "threshold_check",
+          "role_check",
+          "unique_username"
+        ],
+        "database_used": ":memory:"
+      },
+      "seconds": 0.001219
+    },
+    {
+      "name": "Артефакты не изменены аудитом",
+      "status": "passed",
+      "details": {
+        "files_checked": 20,
+        "changed": [],
+        "sha256": {
+          "main.py": "c2abade32e81a9ce2ccf4b82e9dc1aac51e73c0bde88ed9493707cffcaaebeb9",
+          "requirements.txt": "7e00eec57f6a693fd8c78ce852252295614495fb270b104528b788103d0c5e55",
+          "README.md": "44ce72ce288cb30ef29b632ded4636c1b293198b640184ba5d4b2412645ca1b1",
+          "experiments/research.ipynb": "20ef5ecc74aec8156a33b64cc08a763f5d836c761eed2954f6d82a5594c31d74",
+          "data/manifest.json": "2dcb507142a1f14aded1821dec0cfbf944843530345948842ed92555bfb9ab74",
+          "data/raw/phiusiil.zip": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+          "data/raw/PhiUSIIL_Phishing_URL_Dataset.csv": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+          "data/processed/dataset.npz": "0e833c71a476cf567516987c776e89e2a518c807413b1995ac99cd799a674e03",
+          "data/processed/domain_features.npz": "ac3c0841f71921bb029176b8c43e4574256837ec6c9b15bcec3b2cdd8d5feedd",
+          "data/processed/url_features.csv.gz": "5a34e9c953497d00427406780571ec716259396930f18c68b77ef58a6c3daa43",
+          "data/processed/excluded.csv": "f58a413b005c7b67b05597c3f248d3696e174d9e05b3f5dba09b4ff97b97771b",
+          "models/metadata.json": "0d69eae73ac443dd9713ec4fb1c45f626eb4d5a8316c5dc4a6b914d402a4eb23",
+          "models/model1.npz": "a82f5d066fb19ec7ee1f1a4f8c99f1e3f498d9c88e3b0a40c3afe67eefb7d7bf",
+          "models/model2.npz": "b334ac4f78b06dcf01edb0df16279fe75508adc77bd34cd200e5a187ed3c4e1f",
+          "models/model3.npz": "59a00b89e0a1087f9b0e66fdb97756ac045230bdc52d4d3568f58e6a0db6acdf",
+          "models/selected.npz": "59a00b89e0a1087f9b0e66fdb97756ac045230bdc52d4d3568f58e6a0db6acdf",
+          "experiments/metrics.json": "7e40d390c6919df09f9569f20af8e9e4b9aaf8f70d71580426879d3de43164f2",
+          "experiments/selection_before_test.json": "8e651bac4dbd43e4dfdc74ffb667d10d25d3f5de4805b92d6c9a56772503ef16",
+          "experiments/diagnostic_model3.json": "b579c13f28995db6c5cadfa3c56b7efb53812b286adaa54f6a6a38d62af5f519",
+          "src/web/schema.sql": "0c7034982f9fd7469196b8eaa824ac24ac80a87629841812e948e42133c3f931"
+        }
+      },
+      "seconds": 0.20181
+    },
+    {
+      "name": "Подсчет логических строк",
+      "status": "passed",
+      "details": {
+        "method_ru": "Python tokenize: логическая строка до NEWLINE или ;, без комментариев и docstrings; продолжения строк считаются один раз.",
+        "categories": {
+          "production": 1574,
+          "verification": 393,
+          "tests": 343
+        },
+        "total": 2310,
+        "production_threshold": 2000,
+        "production_meets_threshold": false,
+        "files": [
+          {
+            "file": "main.py",
+            "category": "production",
+            "logical_lines": 42,
+            "sha256": "c2abade32e81a9ce2ccf4b82e9dc1aac51e73c0bde88ed9493707cffcaaebeb9"
+          },
+          {
+            "file": "src/ml/__init__.py",
+            "category": "production",
+            "logical_lines": 0,
+            "sha256": "4fe41d5613979bd0092fc012d4eaa8beed69969541562aa2e8fd449b59774032"
+          },
+          {
+            "file": "src/ml/analyze.py",
+            "category": "production",
+            "logical_lines": 182,
+            "sha256": "d3a38e2070501d6a39d8ad11f329072f67f42a75cb909a5200c6afa809de7e6c"
+          },
+          {
+            "file": "src/ml/domain_experiment.py",
+            "category": "production",
+            "logical_lines": 99,
+            "sha256": "5ee99d1156964dca8771406ad8453378eb573012e2874c9e976576a1bc7eb9e0"
+          },
+          {
+            "file": "src/ml/features.py",
+            "category": "production",
+            "logical_lines": 96,
+            "sha256": "479e2ee950379b922a161d7c70a75392c1dcce116e3ffd59a9cca681251b04c8"
+          },
+          {
+            "file": "src/ml/inference.py",
+            "category": "production",
+            "logical_lines": 55,
+            "sha256": "2ac19216cc756c3eaea8c46caab431ce399f5bdd27a3dc28ef66daf5ded2f053"
+          },
+          {
+            "file": "src/ml/metrics.py",
+            "category": "production",
+            "logical_lines": 10,
+            "sha256": "af8e9aaf08fbd67bd62ae2d54b5fa63710b27697545da9cac87aed9fb564f0ba"
+          },
+          {
+            "file": "src/ml/network.py",
+            "category": "production",
+            "logical_lines": 111,
+            "sha256": "d20a5304aaa4bed152eb850a93934d4ed9daf7b9f9d010b14025b647bfd08ded"
+          },
+          {
+            "file": "src/ml/prepare.py",
+            "category": "production",
+            "logical_lines": 113,
+            "sha256": "9a1fe21375bbd23a7b8605cd83b8b82796ef75cd68049a432efcf1951e7b97f4"
+          },
+          {
+            "file": "src/ml/service.py",
+            "category": "production",
+            "logical_lines": 2,
+            "sha256": "84eb6875a245551b1b0c2c3b9ccdc37740bb2702d2ac6aeb7fada05d2eb2eaa0"
+          },
+          {
+            "file": "src/ml/train.py",
+            "category": "production",
+            "logical_lines": 203,
+            "sha256": "39d21399ae32c36501662b3347cd468ffe515496d48f35d1018989552bbf957b"
+          },
+          {
+            "file": "src/verification/__init__.py",
+            "category": "verification",
+            "logical_lines": 0,
+            "sha256": "2eca32959bb7fb3e8ec8c7a001f18a7db6c206c4d4fd15293bf3951c272ea63b"
+          },
+          {
+            "file": "src/verification/audit.py",
+            "category": "verification",
+            "logical_lines": 234,
+            "sha256": "9ff71391ae40539657e38d060f815425a67eadeb69b8cd5b0788bb9657298a37"
+          },
+          {
+            "file": "src/verification/checks.py",
+            "category": "verification",
+            "logical_lines": 99,
+            "sha256": "16fc7e11e9a2f21c164759b0c8fbeffdc0555bc8f1d7b68fa07b3e82c1b2437d"
+          },
+          {
+            "file": "src/verification/code_count.py",
+            "category": "verification",
+            "logical_lines": 37,
+            "sha256": "dcc9c2cea7934b3291d2e69337650dfa43139b80e320c63acc74602245b5b391"
+          },
+          {
+            "file": "src/web/__init__.py",
+            "category": "production",
+            "logical_lines": 2,
+            "sha256": "ed441ba0431aafcf447ce0e235497005521be03a06857269956172a8bd55c2d0"
+          },
+          {
+            "file": "src/web/app.py",
+            "category": "production",
+            "logical_lines": 659,
+            "sha256": "a3f44c1f8dac42ba9eed7d5438ea9e348cee11e4085207e117c28d0e68fb1662"
+          },
+          {
+            "file": "tests/test_ml.py",
+            "category": "tests",
+            "logical_lines": 135,
+            "sha256": "dc96681e63e47d3ec9172298e0d27bfa1fbe44aa6471a5bf62d3c329cf8db1a2"
+          },
+          {
+            "file": "tests/test_verification.py",
+            "category": "tests",
+            "logical_lines": 61,
+            "sha256": "8b68329e9b666f0df6e4fdd2cf184eaa4eed197b0b588712ea5f6eee0021d91f"
+          },
+          {
+            "file": "tests/test_web.py",
+            "category": "tests",
+            "logical_lines": 147,
+            "sha256": "99a59095490ca50288d38d8809a585221b1f9ca3ecae6bbce04951b290ba083a"
+          },
+          {
+            "file": "verify_project.py",
+            "category": "verification",
+            "logical_lines": 23,
+            "sha256": "41ce46721fd783d0e0095d9b17360fd21590c6805b699e3286c9674bbfad0b8a"
+          }
+        ]
+      },
+      "seconds": 0.084535
+    }
+  ],
+  "warnings_ru": [
+    "Порог 2000 логических строк продуктового Python-кода не достигнут: 1574. Проверочный и тестовый код приведены отдельно.",
+    "Проверка хешей model1/model2 подтверждает совпадение с сохраненными metadata, но не заменяет независимую временную аттестацию прежнего состояния.",
+    "model3 оценена после изучения исходного test; пересчет подтверждает числа, но не делает эту выборку новым независимым тестом."
+  ],
+  "formal_requirements": {
+    "production_logical_lines_at_least_2000": false,
+    "real_git_commit_history_checked": false,
+    "public_repository_url_checked": false
+  }
+}
