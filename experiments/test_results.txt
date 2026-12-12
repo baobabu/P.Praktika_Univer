@@ -1,3 +1,38 @@
+test_changed_parameters_require_explicit_full_rerun (test_baseline.BaselineTests.test_changed_parameters_require_explicit_full_rerun) ... ok
+test_cv_subset_uses_whole_training_groups (test_baseline.BaselineTests.test_cv_subset_uses_whole_training_groups) ... ok
+test_empty_batch_is_supported (test_baseline.BaselineTests.test_empty_batch_is_supported) ... ok
+test_existing_protocol_and_results_are_not_rewritten_by_plan (test_baseline.BaselineTests.test_existing_protocol_and_results_are_not_rewritten_by_plan) ... ok
+test_existing_results_require_overwrite (test_baseline.BaselineTests.test_existing_results_require_overwrite) ... ok
+test_failed_rerun_keeps_original_protocol_weights_and_results (test_baseline.BaselineTests.test_failed_rerun_keeps_original_protocol_weights_and_results) ... ok
+test_hostname_invariance_without_network (test_baseline.BaselineTests.test_hostname_invariance_without_network) ... ok
+test_invalid_input_and_unfitted_model_rejected (test_baseline.BaselineTests.test_invalid_input_and_unfitted_model_rejected) ... ok
+test_npz_roundtrip_preserves_every_probability (test_baseline.BaselineTests.test_npz_roundtrip_preserves_every_probability) ... ok
+test_numpy_probability_matches_sklearn (test_baseline.BaselineTests.test_numpy_probability_matches_sklearn) ... ok
+test_object_payload_not_loaded (test_baseline.BaselineTests.test_object_payload_not_loaded) ... ok
+test_protocol_supports_data_only_workspace (test_baseline.BaselineTests.test_protocol_supports_data_only_workspace) ... ok
+test_same_scaler_as_neural_network (test_baseline.BaselineTests.test_same_scaler_as_neural_network) ... ok
+test_scoring_does_not_refit_scaler (test_baseline.BaselineTests.test_scoring_does_not_refit_scaler) ... ok
+test_successful_full_rerun_publishes_new_bundle (test_baseline.BaselineTests.test_successful_full_rerun_publishes_new_bundle) ... ok
+test_tampered_numeric_arrays_rejected (test_baseline.BaselineTests.test_tampered_numeric_arrays_rejected) ... ok
+test_all_seeds_including_negative_effects_enter_summary (test_cleaning_experiment.CleaningDesignTests.test_all_seeds_including_negative_effects_enter_summary) ... ok
+test_fixed_protocol_cannot_be_silently_replaced (test_cleaning_experiment.CleaningDesignTests.test_fixed_protocol_cannot_be_silently_replaced) ... ok
+test_group_leak_is_rejected_without_shared_row_indices (test_cleaning_experiment.CleaningDesignTests.test_group_leak_is_rejected_without_shared_row_indices) ... ok
+test_invalid_and_conflicting_rows_are_excluded_but_repeats_remain (test_cleaning_experiment.CleaningDesignTests.test_invalid_and_conflicting_rows_are_excluded_but_repeats_remain) ... ok
+test_label_mismatch_is_rejected (test_cleaning_experiment.CleaningDesignTests.test_label_mismatch_is_rejected) ... ok
+test_missing_repeated_and_noninteger_split_indices_are_rejected (test_cleaning_experiment.CleaningDesignTests.test_missing_repeated_and_noninteger_split_indices_are_rejected) ... ok
+test_original_row_provenance_mismatch_is_rejected (test_cleaning_experiment.CleaningDesignTests.test_original_row_provenance_mismatch_is_rejected) ... ok
+test_restored_train_never_receives_holdout_repeats (test_cleaning_experiment.CleaningDesignTests.test_restored_train_never_receives_holdout_repeats) ... ok
+test_preregistered_protocol_and_all_pairs_are_present (test_cleaning_experiment.CleaningSavedExperimentTests.test_preregistered_protocol_and_all_pairs_are_present) ... ok
+test_saved_models_reproduce_all_validation_and_test_metrics_offline (test_cleaning_experiment.CleaningSavedExperimentTests.test_saved_models_reproduce_all_validation_and_test_metrics_offline) ... ok
+test_changed_frozen_file_stops_before_model_loading (test_external.ExternalEvaluationTests.test_changed_frozen_file_stops_before_model_loading) ... ok
+test_cleaning_accounts_every_row_and_excludes_all_conflicts (test_external.ExternalEvaluationTests.test_cleaning_accounts_every_row_and_excludes_all_conflicts) ... ok
+test_cohorts_are_reproducible_balanced_and_one_per_domain (test_external.ExternalEvaluationTests.test_cohorts_are_reproducible_balanced_and_one_per_domain) ... ok
+test_domain_exclusion_includes_invalid_original_urls (test_external.ExternalEvaluationTests.test_domain_exclusion_includes_invalid_original_urls) ... ok
+test_existing_protocol_cannot_be_overwritten (test_external.ExternalEvaluationTests.test_existing_protocol_cannot_be_overwritten) ... ok
+test_gzip_is_reproducible (test_external.ExternalEvaluationTests.test_gzip_is_reproducible) ... ok
+test_network_is_blocked_without_resolving_data_urls (test_external.ExternalEvaluationTests.test_network_is_blocked_without_resolving_data_urls) ... ok
+test_registered_domain_uses_icann_group_not_subdomain (test_external.ExternalEvaluationTests.test_registered_domain_uses_icann_group_not_subdomain) ... ok
+test_saved_external_results_with_independent_confusion_and_public_inference (test_external.ExternalEvaluationTests.test_saved_external_results_with_independent_confusion_and_public_inference) ... ok
 test_binary_metrics_positive_class (test_ml.NetworkTests.test_binary_metrics_positive_class) ... ok
 test_saved_model_preserves_probability (test_ml.NetworkTests.test_saved_model_preserves_probability) ... ok
 test_scaler_is_fitted_only_on_supplied_training_rows (test_ml.NetworkTests.test_scaler_is_fitted_only_on_supplied_training_rows) ... ok
@@ -15,6 +50,11 @@ test_malformed_urls_rejected (test_ml.UrlFeatureTests.test_malformed_urls_reject
 test_missing_scheme_and_idn (test_ml.UrlFeatureTests.test_missing_scheme_and_idn) ... ok
 test_no_network_for_feature_extraction (test_ml.UrlFeatureTests.test_no_network_for_feature_extraction) ... ok
 test_normalization_and_feature_consistency (test_ml.UrlFeatureTests.test_normalization_and_feature_consistency) ... ok
+test_all_research_models_use_correct_loader_and_features_without_network (test_research_integration.ResearchApplicationTest.test_all_research_models_use_correct_loader_and_features_without_network) ... ok
+test_new_models_and_research_results_through_web_routes (test_research_integration.ResearchApplicationTest.test_new_models_and_research_results_through_web_routes) ... ok
+test_invalid_identifier_and_feature_order_are_rejected (test_research_integration.ResearchCatalogTest.test_invalid_identifier_and_feature_order_are_rejected) ... ok
+test_merge_preserves_default_and_input (test_research_integration.ResearchCatalogTest.test_merge_preserves_default_and_input) ... ok
+test_modified_weights_are_rejected (test_research_integration.ResearchCatalogTest.test_modified_weights_are_rejected) ... ok
 test_group_leak_is_detected_even_without_row_overlap (test_verification.VerificationTests.test_group_leak_is_detected_even_without_row_overlap) ... ok
 test_independent_confusion_matrix_and_threshold_boundary (test_verification.VerificationTests.test_independent_confusion_matrix_and_threshold_boundary) ... ok
 test_logical_count_excludes_docstrings_and_continuations (test_verification.VerificationTests.test_logical_count_excludes_docstrings_and_continuations) ... ok
@@ -34,30 +74,6 @@ test_login_password_hash_and_throttle (test_web.WebTest.test_login_password_hash
 test_settings_change_behavior_and_safe_admin_actions (test_web.WebTest.test_settings_change_behavior_and_safe_admin_actions) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 19.826s
+Ran 73 tests in 24.645s
 
 OK
-{
-  "facts": "C:\\Users\\Svedima\\AppData\\Local\\Temp\\tmpyxcwegff\\workspace\\experiments\\chapter2_facts.json",
-  "notebook": "C:\\Users\\Svedima\\AppData\\Local\\Temp\\tmpyxcwegff\\workspace\\experiments\\research.ipynb",
-  "models": {
-    "model1": {
-      "epochs_run": 17,
-      "best_epoch": 11,
-      "parameter_count": 2753,
-      "training_seconds": 1.949776399997063
-    },
-    "model2": {
-      "epochs_run": 20,
-      "best_epoch": 14,
-      "parameter_count": 12097,
-      "training_seconds": 4.186652999953367
-    },
-    "model3": {
-      "epochs_run": 25,
-      "best_epoch": 23,
-      "parameter_count": 2753,
-      "training_seconds": 2.9651254999917
-    }
-  }
-}

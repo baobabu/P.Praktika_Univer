@@ -198,6 +198,8 @@ def build_notebook(root: Path):
     markdown("## Использование сохраненных моделей\n\nСервис работает локально, без открытия URL. Можно переключать model1/model2/model3 и порог. По умолчанию используется модель 3. Возвращаемая вероятность не прошла отдельную калибровку и не является гарантией безопасности.")
     code("from src.ml.service import ModelService\nservice = ModelService(ROOT)\nresult = service.predict('https://www.example.com/')\nprint({k: result[k] for k in ('normalized_url','label','probability','model_name')})\nprint(' / '.join(result['warnings']))")
     markdown("## Источник\n\nPrasad A., Chandra S. PhiUSIIL Phishing URL (Website). UCI Machine Learning Repository. 2024. DOI: 10.1016/j.cose.2023.103545. https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset. Лицензия CC BY 4.0. Метаданные загрузки и SHA-256 сохранены в data/manifest.json.")
+    from .research_notebook import append_research_cells
+    append_research_cells(root, markdown, code)
     notebook = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python", "version": scope['metrics']["environment"]["python"]}}, "nbformat": 4, "nbformat_minor": 5}
     for i, cell in enumerate(cells):
         cell["id"] = f"cell-{i+1:02d}"

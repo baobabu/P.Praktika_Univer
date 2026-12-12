@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "feature_names": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "https",
+    "is_ip",
+    "explicit_port",
+    "host_labels",
+    "max_host_label_length",
+    "mean_host_label_length",
+    "suffix_length",
+    "punycode",
+    "host_digit_ratio",
+    "host_hyphen_ratio",
+    "url_digit_ratio",
+    "url_letter_ratio",
+    "url_upper_ratio",
+    "url_nonascii_ratio",
+    "host_entropy",
+    "path_entropy",
+    "query_entropy",
+    "url_entropy",
+    "path_depth",
+    "query_parameters",
+    "has_fragment",
+    "has_query",
+    "double_slash_path",
+    "embedded_http",
+    "encoded_characters",
+    "longest_digit_run",
+    "longest_alpha_run",
+    "host_vowel_ratio",
+    "host_unique_ratio",
+    "host_suspicious_words",
+    "path_suspicious_words",
+    "extension_html",
+    "extension_script",
+    "extension_archive",
+    "www_prefix",
+    "count_dot",
+    "count_hyphen",
+    "count_underscore",
+    "count_slash",
+    "count_question",
+    "count_equals",
+    "count_ampersand",
+    "count_percent",
+    "count_at",
+    "count_tilde",
+    "count_semicolon",
+    "count_colon",
+    "suffix_com",
+    "suffix_org",
+    "suffix_net",
+    "suffix_edu",
+    "suffix_gov",
+    "suffix_ru",
+    "suffix_cn",
+    "suffix_uk",
+    "suffix_de",
+    "suffix_xyz",
+    "suffix_top",
+    "suffix_online"
+  ],
+  "models": [
+    {
+      "id": "baseline_logistic_domain",
+      "name": "Логистическая регрессия по домену",
+      "algorithm": "logistic_regression",
+      "parameter_count": 65,
+      "file": "baseline_logistic_domain.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "eed9bebdb743203c19ee49032b1e68cd91d981bdbfbdcde74df7e5c5d7db0410"
+    },
+    {
+      "id": "cleaning_clean_seed42",
+      "name": "Проверка очистки: без повторов, seed 42",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_clean_seed42.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "59a00b89e0a1087f9b0e66fdb97756ac045230bdc52d4d3568f58e6a0db6acdf"
+    },
+    {
+      "id": "cleaning_clean_seed43",
+      "name": "Проверка очистки: без повторов, seed 43",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_clean_seed43.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "261a7fc3c74d154d34728861c16ffd834dce10b9c658ddf379ad8c3757bea820"
+    },
+    {
+      "id": "cleaning_clean_seed44",
+      "name": "Проверка очистки: без повторов, seed 44",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_clean_seed44.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "a60823b1b99d3e8b99798a0556b6af89658986b8290e1a6de3d6759a8761a12b"
+    },
+    {
+      "id": "cleaning_clean_seed45",
+      "name": "Проверка очистки: без повторов, seed 45",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_clean_seed45.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "80c68d4d82086bddb458ccdcb0cb7c4a82095c8df2fa61dd1835025ec5adcc3d"
+    },
+    {
+      "id": "cleaning_clean_seed46",
+      "name": "Проверка очистки: без повторов, seed 46",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_clean_seed46.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "b54060ed10959af7694fa92d17d49bbb4797797123ce2f9c31b05347e7dbbac0"
+    },
+    {
+      "id": "cleaning_raw_seed42",
+      "name": "Проверка очистки: с повторами, seed 42",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_raw_seed42.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "c23fd5caedf68d71bebfbe13f94829c593975bb3f667c818f1e14a8cce6419f1"
+    },
+    {
+      "id": "cleaning_raw_seed43",
+      "name": "Проверка очистки: с повторами, seed 43",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_raw_seed43.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "69ff900aaedd53247452cb44e8b25c8cee639f7e7782060b3f0fa873655fe339"
+    },
+    {
+      "id": "cleaning_raw_seed44",
+      "name": "Проверка очистки: с повторами, seed 44",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_raw_seed44.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "2c20eb192d9601bec29b7edbd9e4b32558869c6d40775551ea5fecc7432ec63c"
+    },
+    {
+      "id": "cleaning_raw_seed45",
+      "name": "Проверка очистки: с повторами, seed 45",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_raw_seed45.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "c02ca0f13374bc1692005988e07778681d1c132f97bb757e56b139111f595d27"
+    },
+    {
+      "id": "cleaning_raw_seed46",
+      "name": "Проверка очистки: с повторами, seed 46",
+      "algorithm": "deep_mlp",
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "parameter_count": 2753,
+      "file": "cleaning_raw_seed46.npz",
+      "feature_mode": "canonical_hostname",
+      "evaluation_status": "post_hoc_controlled_experiment",
+      "sha256": "1005f87f915157b7f8fb81acb161131d8b1c54ec2b0f3c450867ed066017dfb8"
+    }
+  ]
+}

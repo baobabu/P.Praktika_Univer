@@ -1,0 +1,15 @@
+{
+  "saved_at_utc": "2026-12-12T12:00:53.154632+00:00",
+  "protocol_sha256": "389b9fe3d0f3b73a27b9a32ad578456007025c0a19b6791389cd261b52bdac0d",
+  "model_sha256": "eed9bebdb743203c19ee49032b1e68cd91d981bdbfbdcde74df7e5c5d7db0410",
+  "fit": {
+    "training_seconds": 4.530222499975935,
+    "iterations": 365,
+    "converged": true,
+    "warnings": [],
+    "sklearn_probability_max_abs_difference": 1.1102230246251565e-16,
+    "training_rows": 159967,
+    "parameter_count": 65
+  },
+  "note_ru": "Веса сохранены до итогового расчета validation/test."
+}

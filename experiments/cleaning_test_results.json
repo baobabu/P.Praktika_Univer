@@ -1,0 +1,10 @@
+{
+  "completed_at_utc": "2026-12-12T12:01:27.119403+00:00",
+  "module": "tests.test_cleaning_experiment",
+  "tests_run": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "output": "test_all_seeds_including_negative_effects_enter_summary (tests.test_cleaning_experiment.CleaningDesignTests.test_all_seeds_including_negative_effects_enter_summary) ... ok\ntest_fixed_protocol_cannot_be_silently_replaced (tests.test_cleaning_experiment.CleaningDesignTests.test_fixed_protocol_cannot_be_silently_replaced) ... ok\ntest_group_leak_is_rejected_without_shared_row_indices (tests.test_cleaning_experiment.CleaningDesignTests.test_group_leak_is_rejected_without_shared_row_indices) ... ok\ntest_invalid_and_conflicting_rows_are_excluded_but_repeats_remain (tests.test_cleaning_experiment.CleaningDesignTests.test_invalid_and_conflicting_rows_are_excluded_but_repeats_remain) ... ok\ntest_label_mismatch_is_rejected (tests.test_cleaning_experiment.CleaningDesignTests.test_label_mismatch_is_rejected) ... ok\ntest_missing_repeated_and_noninteger_split_indices_are_rejected (tests.test_cleaning_experiment.CleaningDesignTests.test_missing_repeated_and_noninteger_split_indices_are_rejected) ... ok\ntest_original_row_provenance_mismatch_is_rejected (tests.test_cleaning_experiment.CleaningDesignTests.test_original_row_provenance_mismatch_is_rejected) ... ok\ntest_restored_train_never_receives_holdout_repeats (tests.test_cleaning_experiment.CleaningDesignTests.test_restored_train_never_receives_holdout_repeats) ... ok\ntest_preregistered_protocol_and_all_pairs_are_present (tests.test_cleaning_experiment.CleaningSavedExperimentTests.test_preregistered_protocol_and_all_pairs_are_present) ... ok\ntest_saved_models_reproduce_all_validation_and_test_metrics_offline (tests.test_cleaning_experiment.CleaningSavedExperimentTests.test_saved_models_reproduce_all_validation_and_test_metrics_offline) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.197s\n\nOK\n"
+}

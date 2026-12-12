@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc": "2026-12-12T12:08:51.978228+00:00",
+  "command": "python -m unittest discover -s tests -p test_baseline.py -v",
+  "tests_run": 16,
+  "failures": 0,
+  "errors": 0,
+  "reported_seconds": 1.328,
+  "status": "OK",
+  "scope_ru": "Запускался только новый модуль тестов baseline; общий набор не запускался. Повторного обучения экспериментальных моделей после исходного сравнения не было.",
+  "test_source_sha256": "4cd1a4713e755fdc92bb160685361b1ca59090ff9aef9a8df8acde4823079466"
+}

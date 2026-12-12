@@ -537,9 +537,16 @@ def create_app(resource_root=None, data_dir=None, model_service=None, test_confi
         names = {entry['id']: entry.get('name', entry['id']) for entry in (metadata or {}).get('models', [])}
         model_rows = [{'id': key, 'name': names.get(key, key), 'values': value}
                       for key, value in (data or {}).get('models', {}).items()]
+        from src.ml.research_summary import load_summary
+        research = load_summary(root)
+        if research.get('algorithms'):
+            baseline_id = 'baseline_logistic_domain'
+            model_rows.append({'id': baseline_id, 'name': names.get(baseline_id, 'Логистическая регрессия'),
+                               'values': research['algorithms']['final'][baseline_id]})
         return render_template('data.html', title='Качество модели', mode='metrics',
                                data=data, rows=flatten_json(data) if data else [],
-                               metadata=metadata, model_error=error, model_rows=model_rows)
+                               metadata=metadata, model_error=error, model_rows=model_rows,
+                               research=research)
 
     @app.get('/dataset')
     @login_required
@@ -579,7 +586,7 @@ def create_app(resource_root=None, data_dir=None, model_service=None, test_confi
                 flash('Подготовка данных или обучение уже выполняется.', 'error')
                 return redirect(url_for('experiments'))
             cur = get_db().execute("INSERT INTO training_jobs(user_id,status,log) VALUES (?,'running',?)",
-                                   (g.user['id'], 'Подготовка данных UCI запущена.' if action == 'prepare' else 'Обучение всех моделей запущено.'))
+                                   (g.user['id'], 'Подготовка данных UCI запущена.' if action == 'prepare' else 'Обучение моделей 1–3 запущено.'))
             identifier = cur.lastrowid
             audit_event('dataset.prepare_started' if action == 'prepare' else 'training.started', f'job_id={identifier}')
             get_db().commit()
@@ -598,7 +605,7 @@ def create_app(resource_root=None, data_dir=None, model_service=None, test_confi
                         from src.ml.train import train
                         train(root, run_cv=True)
                         app.extensions['model_service'] = None
-                        result_message = 'Полный цикл обучения завершен. Все варианты, метрики и диагностика сохранены.'
+                        result_message = 'Обучение моделей 1–3 завершено. Метрики и диагностика PhiUSIIL сохранены.'
                     db.execute("UPDATE training_jobs SET status='completed',finished_at=CURRENT_TIMESTAMP,"
                                "log=? WHERE id=?", (result_message, identifier))
                 except Exception as exc:

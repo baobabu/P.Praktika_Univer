@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .features import FEATURE_NAMES, extract_features, vectorize, domain_features
 from .network import DeepMLP
+from .research_catalog import extend_metadata
 
 
 class ModelService:
@@ -18,6 +19,7 @@ class ModelService:
         self.root = Path(root)
         with (self.root / "models" / "metadata.json").open(encoding="utf-8") as file:
             self._metadata = json.load(file)
+        self._metadata = extend_metadata(self.root, self._metadata)
         self.model = DeepMLP.load(self.root / "models" / "selected.npz")
         self._models = {self._metadata["selected_model"]: self.model}
         if self._metadata["feature_names"] != list(FEATURE_NAMES):
@@ -37,7 +39,13 @@ class ModelService:
         if model_name not in available:
             raise ValueError("Неизвестная модель.")
         if model_name not in self._models:
-            self._models[model_name] = DeepMLP.load(self.root / "models" / f"{model_name}.npz")
+            info = next(item for item in self._metadata["models"] if item["id"] == model_name)
+            if info.get("algorithm") == "logistic_regression":
+                from .baseline import LogisticBaseline
+                loader = LogisticBaseline
+            else:
+                loader = DeepMLP
+            self._models[model_name] = loader.load(self.root / "models" / f"{model_name}.npz")
         normalized, features = extract_features(url)
         model_info = next(item for item in self._metadata["models"] if item["id"] == model_name)
         feature_mode = model_info.get("feature_mode", "full_url")

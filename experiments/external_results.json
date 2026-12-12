@@ -1,0 +1,166 @@
+{
+  "evaluated_at_utc": "2026-12-12T12:03:08.301063+00:00",
+  "protocol_sha256": "a8a3e681648fd9d4e34ed46c51cd64ce1b3588d1e95b68cfaaa5808207bf4549",
+  "model_sha256_before_and_after": "59a00b89e0a1087f9b0e66fdb97756ac045230bdc52d4d3568f58e6a0db6acdf",
+  "model": "model3",
+  "threshold": 0.5,
+  "training_performed": false,
+  "network_disabled_during_evaluation": true,
+  "domain_overlap_with_all_original_phiusiil": 0,
+  "cleaning": {
+    "source_rows": 116600,
+    "invalid_url_rows": 22,
+    "phiusiil_domain_overlap_rows_removed": 22795,
+    "duplicate_normalized_urls_removed": 1512,
+    "retained_rows": 92271,
+    "invalid_label_rows": 0,
+    "conflicting_normalized_url_rows_removed": 0
+  },
+  "cohorts": {
+    "all_eligible_urls": {
+      "rows": 92271,
+      "label_counts": {
+        "0": 85844,
+        "1": 6427
+      },
+      "registered_domains": 83646,
+      "source_row_sequence_sha256": "fcbce7de726c18ee11bf7debec79f5f61e4915f17a9aa08b609bdef0b4a2da72"
+    },
+    "balanced_urls": {
+      "rows": 12854,
+      "label_counts": {
+        "0": 6427,
+        "1": 6427
+      },
+      "registered_domains": 10393,
+      "source_row_sequence_sha256": "06db5a143bdaa31a9a9f5c69a2d4879fc557a9d42d775b93aa5db4a181c75daf"
+    },
+    "one_url_per_registered_domain": {
+      "rows": 83646,
+      "label_counts": {
+        "0": 79547,
+        "1": 4099
+      },
+      "registered_domains": 83646,
+      "source_row_sequence_sha256": "2e56b121758a5f5085cfa406c4ab177223b7f186b36b043521301c104a7da503"
+    }
+  },
+  "metrics": {
+    "all_eligible_urls": {
+      "rows": 92271,
+      "threshold": 0.5,
+      "accuracy": 0.8910383544125456,
+      "balanced_accuracy": 0.7633089042359338,
+      "precision": 0.342728297632469,
+      "recall": 0.6149058658783259,
+      "f1": 0.4401381000111371,
+      "roc_auc": 0.8428918633542746,
+      "pr_auc": 0.5443012901546002,
+      "log_loss": 0.342915803194046,
+      "brier_score": 0.09471342712640762,
+      "specificity": 0.9117119425935418,
+      "false_positive_rate": 0.08828805740645823,
+      "false_negative_rate": 0.3850941341216742,
+      "confusion_matrix": [
+        [
+          78265,
+          7579
+        ],
+        [
+          2475,
+          3952
+        ]
+      ],
+      "confusion_labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "positive_class": "phishing",
+      "tn": 78265,
+      "fp": 7579,
+      "fn": 2475,
+      "tp": 3952,
+      "majority_class_accuracy": 0.930346479392225
+    },
+    "balanced_urls": {
+      "rows": 12854,
+      "threshold": 0.5,
+      "accuracy": 0.762641979150459,
+      "balanced_accuracy": 0.7626419791504591,
+      "precision": 0.872791519434629,
+      "recall": 0.6149058658783259,
+      "f1": 0.7214970333181195,
+      "roc_auc": 0.8401985807066031,
+      "pr_auc": 0.8684964767054986,
+      "log_loss": 0.5097471475601196,
+      "brier_score": 0.16518361866474152,
+      "specificity": 0.9103780924225922,
+      "false_positive_rate": 0.08962190757740782,
+      "false_negative_rate": 0.3850941341216742,
+      "confusion_matrix": [
+        [
+          5851,
+          576
+        ],
+        [
+          2475,
+          3952
+        ]
+      ],
+      "confusion_labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "positive_class": "phishing",
+      "tn": 5851,
+      "fp": 576,
+      "fn": 2475,
+      "tp": 3952,
+      "majority_class_accuracy": 0.5
+    },
+    "one_url_per_registered_domain": {
+      "rows": 83646,
+      "threshold": 0.5,
+      "accuracy": 0.9067020538937905,
+      "balanced_accuracy": 0.7742803953073472,
+      "precision": 0.29065431122160695,
+      "recall": 0.6274701146621127,
+      "f1": 0.39728143342601174,
+      "roc_auc": 0.8653867445733742,
+      "pr_auc": 0.5405161921637598,
+      "log_loss": 0.310238242149353,
+      "brier_score": 0.08472461253404617,
+      "specificity": 0.9210906759525815,
+      "false_positive_rate": 0.0789093240474185,
+      "false_negative_rate": 0.3725298853378873,
+      "confusion_matrix": [
+        [
+          73270,
+          6277
+        ],
+        [
+          1527,
+          2572
+        ]
+      ],
+      "confusion_labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "positive_class": "phishing",
+      "tn": 73270,
+      "fp": 6277,
+      "fn": 1527,
+      "tp": 2572,
+      "majority_class_accuracy": 0.9509958635200727
+    }
+  },
+  "predictions_gzip_sha256": "ac68d57a29a55e7387b35986f855d671906d9241d1f54d42b203ea3fc14a2d2b",
+  "summary_ru": "На 92271 внешних URL Accuracy = 0.8910, balanced Accuracy = 0.7633, Recall phishing = 0.6149, F1 = 0.4401. Это проверка замороженной модели на другой коллекции после удаления доменного пересечения, без дообучения. Результат не доказывает производственную готовность или безопасность конкретного сайта.",
+  "limitations": [
+    "Коллекция опубликована отдельно и позднее PhiUSIIL; общий первичный поток PhishTank возможен, абсолютная независимость происхождения не доказана.",
+    "Нулевое пересечение зарегистрированных доменов подтверждается вычислением; это не доказывает независимость фишинговых кампаний/шаблонов.",
+    "Метки унаследованы от авторов, benign отобраны из доверенных источников. Ручная или сетевая перепроверка меток здесь не выполнялась.",
+    "Баланс коллекции и ее срезов не оценивает распространенность фишинга в корпоративной почте. Строки внутри домена зависимы."
+  ]
+}

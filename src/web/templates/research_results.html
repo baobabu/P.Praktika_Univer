@@ -1,0 +1,20 @@
+{% if research and research.get('algorithms') %}
+<section class="panel"><h2>Нейросеть и логистическая регрессия</h2><p>Три блока групповой кросс-валидации, только обучающая часть и одинаковые доменные признаки. В таблице — средние значения. Эти показатели нельзя напрямую сравнивать с результатами исходных сетей на полных URL.</p>
+<div class="table-scroll"><table><thead><tr><th>Алгоритм</th><th>Доля верных ответов</th><th>F1</th><th>PR-AUC</th></tr></thead><tbody>
+{% for key,item in research.algorithms.cross_validation.items() %}<tr><td>{{ 'Логистическая регрессия' if key=='baseline_logistic_domain' else 'Нейросеть 64–32–16–8–1' }}</td>{% for metric in ['accuracy','f1','pr_auc'] %}<td>{{ '%.4f'|format(item['mean'][metric]) }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div><p><a href="{{ url_for('artifact_download',folder='experiments',filename='algorithm_comparison.json') }}">Скачать результаты сравнения</a></p></section>
+{% endif %}
+{% if research and research.get('external') %}
+<section class="panel"><h2>Проверка модели 3 на URL-Phish</h2>
+<p>Отдельная коллекция, опубликованная в 2026 году. Домены, встречавшиеся в исходном PhiUSIIL, исключены. Веса и порог 0,5 зафиксированы до проверки; дообучение не проводилось.</p>
+{% if not research.external.model_matches %}<p class="error-text">Файл модели 3 изменён. Эти сохранённые результаты относятся к прежним весам и не подтверждают качество текущей модели.</p>{% endif %}
+<div class="table-scroll"><table><thead><tr><th>Проверочная выборка</th><th>Адресов</th><th>Доля верных ответов</th><th>Полнота фишинга</th><th>F1</th><th>Сбалансированная точность</th></tr></thead><tbody>
+{% for key,name in [('all_eligible_urls','Все допустимые URL'),('balanced_urls','Поровну два класса'),('one_url_per_registered_domain','Один URL на домен')] %}{% set item=research.external.metrics[key] %}<tr><td>{{ name }}</td><td>{{ item.rows }}</td>{% for metric in ['accuracy','recall','f1','balanced_accuracy'] %}<td>{{ '%.4f'|format(item[metric]) }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div><p>Общая доля верных ответов зависит от соотношения классов. Для всей выборки правило «всегда наиболее частый класс» даёт {{ '%.2f'|format(research.external.metrics.all_eligible_urls.majority_class_accuracy*100) }}%. Сравнивайте также полноту фишинга и F1. Отбор адресов в источнике ограничивает переносимость результата на рабочую почту и сайты-клоны.</p>
+<p><a href="{{ url_for('artifact_download',folder='experiments',filename='external_results.json') }}">Скачать результаты внешней проверки</a></p></section>
+{% endif %}
+{% if research and research.get('cleaning') %}
+<section class="panel"><h2>Влияние удаления повторов</h2><p>Средние результаты пяти пар запусков на одной проверочной выборке. Изменяется только состав обучающих строк: с повторами или без них.</p>
+<div class="table-scroll"><table><thead><tr><th>Состояние данных</th><th>Доля верных ответов</th><th>F1</th><th>PR-AUC</th></tr></thead><tbody>{% for key,name in [('raw_mean','С повторами'),('clean_mean','Без повторов')] %}<tr><td>{{ name }}</td>{% for metric in ['accuracy','f1','pr_auc'] %}<td>{{ '%.6f'|format(research.cleaning.summary[metric][key]) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<p>{{ research.cleaning.conclusion }}</p><p><a href="{{ url_for('artifact_download',folder='experiments',filename='cleaning_results.json') }}">Скачать результаты проверки очистки</a></p></section>
+{% endif %}

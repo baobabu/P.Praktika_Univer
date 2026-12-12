@@ -1,0 +1,127 @@
+{
+  "protocol_version": 1,
+  "frozen_at_utc": "2026-12-12T12:02:28.871156+00:00",
+  "model": "model3",
+  "threshold": 0.5,
+  "feature_mode": "canonical_hostname",
+  "sampling_seed": 20261212,
+  "source": {
+    "page": "https://data.mendeley.com/datasets/65z9twcx3r/2",
+    "doi": "10.17632/65z9twcx3r.2",
+    "title": "URL-Phish: A Feature-Engineered Dataset for Phishing Detection",
+    "authors": [
+      "Linh Dam Minh",
+      "Hung Tran Cong"
+    ],
+    "published": "2026-03-09T11:08:26.301Z",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "publisher_declared_rows": 116600,
+    "publisher_declared_labels": {
+      "0": 100000,
+      "1": 16600
+    },
+    "collection_period_phishing": "2024-11 to 2025-09",
+    "benign_provenance": "Research Organization Registry (ROR), per repository description",
+    "phishing_provenance": "PhishTank, per repository description",
+    "labels": {
+      "0": "benign",
+      "1": "phishing"
+    },
+    "api_url": "https://data.mendeley.com/public-api/datasets/65z9twcx3r/files?folder_id=root&version=2",
+    "download_url": "https://data.mendeley.com/public-api/zip/65z9twcx3r/download/2",
+    "downloaded_at_utc": "2026-12-12T11:56:15.307817+00:00",
+    "csv_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1",
+    "bytes": 15149338,
+    "archive_sha256": "a715025decc8000e1fae4a5211160a5a15daccff590afdf9a28a30bde8dc6f4e",
+    "archive_bytes": 3475005,
+    "file_created_date": "2025-09-29T06:53:40.089Z",
+    "citation": "Dam Minh, Linh; Tran Cong, Hung (2026), URL-Phish: A Feature-Engineered Dataset for Phishing Detection, Mendeley Data, V2, doi:10.17632/65z9twcx3r.2."
+  },
+  "raw_csv_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1",
+  "artifact_sha256": {
+    "models/model3.npz": "59a00b89e0a1087f9b0e66fdb97756ac045230bdc52d4d3568f58e6a0db6acdf",
+    "src/ml/features.py": "479e2ee950379b922a161d7c70a75392c1dcce116e3ffd59a9cca681251b04c8",
+    "src/ml/network.py": "d20a5304aaa4bed152eb850a93934d4ed9daf7b9f9d010b14025b647bfd08ded",
+    "src/ml/inference.py": "07d196db7d4deaf70da4dc2d81076060b155329da012d0ddb18808027af23d4a",
+    "src/ml/metrics.py": "af8e9aaf08fbd67bd62ae2d54b5fa63710b27697545da9cac87aed9fb564f0ba",
+    "src/ml/external_evaluate.py": "a62095c00265ef82b64b62b899b1c9914ce86f582c60eb646113dd65818ca789",
+    "data/raw/PhiUSIIL_Phishing_URL_Dataset.csv": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "data/manifest.json": "2dcb507142a1f14aded1821dec0cfbf944843530345948842ed92555bfb9ab74",
+    "data/external/url_phish_v2.zip": "a715025decc8000e1fae4a5211160a5a15daccff590afdf9a28a30bde8dc6f4e",
+    "data/external/source.json": "75667f5fd378633e01bbfe699067786ddd754c3bd36abe396af2560aee4105c3"
+  },
+  "environment": {
+    "numpy": "2.5.5",
+    "tldextract": "5.4.0",
+    "scikit-learn": "1.10.0",
+    "bundled_psl_sha256": "b69315c085d53972724b8f2df111ffc329b0c84fe0a47d62c8c91655cc774a38"
+  },
+  "rules": [
+    "Порог 0.5; веса, нормализация и 64 признака model3 неизменны. Обучение и подбор параметров на внешних данных запрещены.",
+    "Используются только исходные URL и метки: 0 benign, 1 phishing. Числовые признаки издателя не используются.",
+    "Проверить URL штатным normalize_url. Неверные URL/метки исключить и посчитать.",
+    "Удалить все строки конфликтующих меток одного нормализованного URL; одинаковые URL одной метки оставить по первому исходному номеру.",
+    "Удалить пересечение ICANN зарегистрированных доменов со ВСЕМИ исходными строками PhiUSIIL: объединение URL и Domain, включая исключенные из обучения строки. PSL только локальный.",
+    "Основной результат — все оставшиеся уникальные URL с фактическим балансом. Никакой выборки по прогнозам или сложности.",
+    "Сбалансированный срез: min(10000,n0,n1) строк каждого класса, NumPy default_rng(seed=20261212), без возвращения.",
+    "Дополнительный срез: один случайный URL из каждой отсортированной доменной группы, seed=20261213, без учета метки/прогноза.",
+    "Разные URL одного узла с разными метками сохраняются: это реальное ограничение модели только по имени узла, а не повод улучшать метрики фильтрацией.",
+    "Метрики: Accuracy, balanced Accuracy, Precision, Recall, F1, ROC-AUC, average precision (PR-AUC), матрица ошибок. Положительный класс phishing.",
+    "Во время подготовки и прогноза запрещены DNS и сетевые соединения. Разрешена только предварительная загрузка публичного архива Mendeley."
+  ],
+  "independence_limits": [
+    "Коллекция опубликована отдельно и позднее PhiUSIIL; общий первичный поток PhishTank возможен, абсолютная независимость происхождения не доказана.",
+    "Нулевое пересечение зарегистрированных доменов подтверждается вычислением; это не доказывает независимость фишинговых кампаний/шаблонов.",
+    "Метки унаследованы от авторов, benign отобраны из доверенных источников. Ручная или сетевая перепроверка меток здесь не выполнялась.",
+    "Баланс коллекции и ее срезов не оценивает распространенность фишинга в корпоративной почте. Строки внутри домена зависимы."
+  ],
+  "phiusiil_exclusion_universe": {
+    "source_rows": 235795,
+    "strict_invalid_urls_included": 10,
+    "unresolved_rows": 0,
+    "registered_domains": 175509
+  },
+  "cleaning": {
+    "source_rows": 116600,
+    "invalid_url_rows": 22,
+    "phiusiil_domain_overlap_rows_removed": 22795,
+    "duplicate_normalized_urls_removed": 1512,
+    "retained_rows": 92271,
+    "invalid_label_rows": 0,
+    "conflicting_normalized_url_rows_removed": 0
+  },
+  "canonical_host_conflicting_label_groups_retained": 3,
+  "cohorts": {
+    "all_eligible_urls": {
+      "rows": 92271,
+      "label_counts": {
+        "0": 85844,
+        "1": 6427
+      },
+      "registered_domains": 83646,
+      "source_row_sequence_sha256": "fcbce7de726c18ee11bf7debec79f5f61e4915f17a9aa08b609bdef0b4a2da72"
+    },
+    "balanced_urls": {
+      "rows": 12854,
+      "label_counts": {
+        "0": 6427,
+        "1": 6427
+      },
+      "registered_domains": 10393,
+      "source_row_sequence_sha256": "06db5a143bdaa31a9a9f5c69a2d4879fc557a9d42d775b93aa5db4a181c75daf"
+    },
+    "one_url_per_registered_domain": {
+      "rows": 83646,
+      "label_counts": {
+        "0": 79547,
+        "1": 4099
+      },
+      "registered_domains": 83646,
+      "source_row_sequence_sha256": "2e56b121758a5f5085cfa406c4ab177223b7f186b36b043521301c104a7da503"
+    }
+  },
+  "raw_url_labels_gzip_sha256": "dc9265aa481f8816b9316c0968649e6d803d0690ee2def23ff83631e1f22940a",
+  "eligible_urls_gzip_sha256": "a9984eda3dbaf725dfb26496a2f143da247eb354de145e656af8c36c88dee5d3",
+  "predictions_computed": false
+}

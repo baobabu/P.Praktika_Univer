@@ -1,0 +1,33 @@
+{
+  "page": "https://data.mendeley.com/datasets/65z9twcx3r/2",
+  "doi": "10.17632/65z9twcx3r.2",
+  "title": "URL-Phish: A Feature-Engineered Dataset for Phishing Detection",
+  "authors": [
+    "Linh Dam Minh",
+    "Hung Tran Cong"
+  ],
+  "published": "2026-03-09T11:08:26.301Z",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher_declared_rows": 116600,
+  "publisher_declared_labels": {
+    "0": 100000,
+    "1": 16600
+  },
+  "collection_period_phishing": "2024-11 to 2025-09",
+  "benign_provenance": "Research Organization Registry (ROR), per repository description",
+  "phishing_provenance": "PhishTank, per repository description",
+  "labels": {
+    "0": "benign",
+    "1": "phishing"
+  },
+  "api_url": "https://data.mendeley.com/public-api/datasets/65z9twcx3r/files?folder_id=root&version=2",
+  "download_url": "https://data.mendeley.com/public-api/zip/65z9twcx3r/download/2",
+  "downloaded_at_utc": "2026-12-12T11:56:15.307817+00:00",
+  "csv_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1",
+  "bytes": 15149338,
+  "archive_sha256": "a715025decc8000e1fae4a5211160a5a15daccff590afdf9a28a30bde8dc6f4e",
+  "archive_bytes": 3475005,
+  "file_created_date": "2025-09-29T06:53:40.089Z",
+  "citation": "Dam Minh, Linh; Tran Cong, Hung (2026), URL-Phish: A Feature-Engineered Dataset for Phishing Detection, Mendeley Data, V2, doi:10.17632/65z9twcx3r.2."
+}

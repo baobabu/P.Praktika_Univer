@@ -1,0 +1,152 @@
+{
+  "recorded_at_utc": "2026-12-12T11:59:35.255503+00:00",
+  "status": "recorded before any training in this experiment",
+  "specification": {
+    "version": "dedup-paired-domain-v1",
+    "design": "paired fixed-configuration normalized-URL deduplication ablation",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "config": {
+      "architecture": [
+        64,
+        32,
+        16,
+        8,
+        1
+      ],
+      "epochs": 25,
+      "batch_size": 1024,
+      "learning_rate": 0.001,
+      "l2": 0.0001,
+      "patience": 6,
+      "threshold": 0.5
+    },
+    "feature_mode": "canonical_hostname",
+    "parameter_count": 2753,
+    "primary_metric": "test average precision (pr_auc in project protocol)",
+    "primary_contrast": "clean minus raw; arithmetic mean of all five paired seeds",
+    "positive_mean_rule": "mean paired test pr_auc difference > 0",
+    "directional_consistency_rule": "all five paired test pr_auc differences > 0",
+    "significance_claim": false,
+    "early_stopping": "same clean validation set; minimum validation BCE; no test in fit",
+    "normalizer": "same fitting algorithm, fitted independently only on each arm's training rows",
+    "budget": "same maximum epochs and batch size; number of observations and updates may differ",
+    "exclusions": "invalid URLs and conflicting normalized-URL labels excluded from both arms",
+    "raw_arm": "valid nonconflicting original rows in existing training domain groups, repeats retained",
+    "clean_arm": "existing deduplicated training rows, same underlying URLs and labels",
+    "holdout": "existing clean validation and test, row order and registered-domain groups unchanged",
+    "test_status": "previously inspected diagnostic holdout, not a new independent generalization test",
+    "no_selection": "all seeds and both arms reported; no winner promoted to application",
+    "input_sha256": {
+      "data/raw/PhiUSIIL_Phishing_URL_Dataset.csv": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+      "data/manifest.json": "2dcb507142a1f14aded1821dec0cfbf944843530345948842ed92555bfb9ab74",
+      "data/processed/dataset.npz": "0e833c71a476cf567516987c776e89e2a518c807413b1995ac99cd799a674e03",
+      "data/processed/domain_features.npz": "ac3c0841f71921bb029176b8c43e4574256837ec6c9b15bcec3b2cdd8d5feedd",
+      "data/processed/url_features.csv.gz": "5a34e9c953497d00427406780571ec716259396930f18c68b77ef58a6c3daa43",
+      "src/ml/features.py": "479e2ee950379b922a161d7c70a75392c1dcce116e3ffd59a9cca681251b04c8",
+      "src/ml/network.py": "d20a5304aaa4bed152eb850a93934d4ed9daf7b9f9d010b14025b647bfd08ded",
+      "src/ml/metrics.py": "af8e9aaf08fbd67bd62ae2d54b5fa63710b27697545da9cac87aed9fb564f0ba",
+      "src/ml/cleaning_experiment.py": "22201381a5d9fa664d0c82770dcdc308060c4397f435172b607707acac85e5aa"
+    },
+    "holdout_array_sha256": {
+      "validation": {
+        "index": "7a01d0cee537aac0028ee5c55cb152bb3962959268d354ace50456d3d076ac91",
+        "x": "0169c9bf0e1715b5602642bdee963f9980f70bf008d144cdb6417878aef6e28a",
+        "y": "2598ebc697148964b6fc05ec68f45033db1c31cfdfd68d4b390f6dc082e1827d"
+      },
+      "test": {
+        "index": "4aa2024459dd4ef486b3b2860bb98ad4b3490e28856a330e5cbd258dc3683f3e",
+        "x": "397178051b31403ad3ddcb0dc1c2bdd3977d59807e24cf74750099d7708b6573",
+        "y": "3b7e64c8af30a4140ce9f1b7180e919006dd2c1616f370e70c474e23f07ad54f"
+      }
+    },
+    "data_audit": {
+      "source_rows": 235795,
+      "invalid_rows": 10,
+      "invalid_records": [
+        {
+          "original_row": 5261,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        },
+        {
+          "original_row": 62413,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        },
+        {
+          "original_row": 84978,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        },
+        {
+          "original_row": 117080,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        },
+        {
+          "original_row": 117257,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        },
+        {
+          "original_row": 149965,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        },
+        {
+          "original_row": 164332,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        },
+        {
+          "original_row": 178791,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        },
+        {
+          "original_row": 204964,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        },
+        {
+          "original_row": 209375,
+          "reason": "URL со встроенными учетными данными не поддерживаются."
+        }
+      ],
+      "conflicting_rows": 2,
+      "conflicting_original_rows": [
+        36057,
+        84900
+      ],
+      "usable_rows_before_dedup": 235783,
+      "unique_normalized_urls": 234886,
+      "duplicate_rows": 897,
+      "splits": {
+        "train": {
+          "clean_rows": 159967,
+          "raw_usable_rows": 160616,
+          "repeat_rows": 649,
+          "groups": 122852,
+          "raw_phishing": 66291,
+          "clean_phishing": 65642
+        },
+        "validation": {
+          "clean_rows": 37377,
+          "raw_usable_rows": 37509,
+          "repeat_rows": 132,
+          "groups": 26325,
+          "raw_phishing": 17353,
+          "clean_phishing": 17221
+        },
+        "test": {
+          "clean_rows": 37542,
+          "raw_usable_rows": 37658,
+          "repeat_rows": 116,
+          "groups": 26326,
+          "raw_phishing": 17290,
+          "clean_phishing": 17174
+        }
+      },
+      "group_overlap": 0,
+      "domain_groups_recomputed": 234886,
+      "live_feature_rows_checked": 257
+    }
+  }
+}

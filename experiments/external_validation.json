@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-12-12T12:04:23.444076+00:00",
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "tests_sha256": "aba9e0947d8b8d53194a45ba76e2e084cebf08d5a31fa37cb6cc1e9c1831991b",
+  "independent_checks": [
+    "All 3 cohorts confusion matrix/Accuracy/Precision/Recall/F1 independently recomputed with NumPy from saved predictions",
+    "64 sampled public ModelService predictions match batch model3 probabilities within 1e-6",
+    "All frozen hashes still match; no network during inference; model3 unchanged"
+  ],
+  "command": "python -m unittest tests.test_external -v"
+}
