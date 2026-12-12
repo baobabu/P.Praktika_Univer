@@ -17,7 +17,7 @@ py -3 -m venv .venv
 .venv\Scripts\python.exe main.py
 ```
 
-Откроется `http://127.0.0.1:8765`. База SQLite создается автоматически. Если порт занят, используйте `python main.py --port 8766`. Для запуска без открытия браузера — `--no-browser`. Для отдельной тестовой БД — `--data-dir PATH`.
+Откроется `http://127.0.0.1:8765`. База SQLite создается автоматически. Если порт занят, используйте `.venv\Scripts\python.exe main.py --port 8766`. Для запуска без открытия браузера — `--no-browser`. Для отдельной тестовой БД — `--data-dir PATH`.
 
 | Роль | Логин | Пароль учебной учетной записи |
 |---|---|---|
@@ -32,10 +32,10 @@ py -3 -m venv .venv
 Источник: [PhiUSIIL Phishing URL (Website), UCI](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset), Prasad A., Chandra S., 2024. Лицензия данных — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Исходная метка UCI: 1 — легитимный, 0 — фишинговый; целевая метка модели преобразована в 1 — фишинговый.
 
 ```powershell
-python -m src.ml.prepare
-python -m src.ml.train
-python -m unittest discover -s tests -v
-python verify_project.py
+.venv\Scripts\python.exe -m src.ml.prepare
+.venv\Scripts\python.exe -m src.ml.train
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+.venv\Scripts\python.exe verify_project.py
 ```
 
 `prepare` содержит прямую загрузку архива UCI и проверку контрольной суммы. Уже скачанный архив используется как воспроизводимый кеш. Анализ не посещает адреса из датасета. Те же этапы представлены в `experiments/research.ipynb`, который можно открыть в Jupyter или Google Colab, загрузив каталог проекта. Обучение выполнено локально на CPU; запуск в Colab не заявляется как проведенный.
@@ -55,4 +55,4 @@ python verify_project.py
 - `docs/` — описание архитектуры, учетных записей и проверки.
 - `experiments/research.ipynb` — воспроизводимый исследовательский сценарий.
 
-Текст и код подготовлены с использованием OpenAI Codex. Реальная дата разработки и эксперимента — 12.12.2026; история разработки за предыдущие даты не имитируется.
+При подготовке работы использовался вспомогательный инструмент OpenAI Codex для работы с текстом и программным кодом, их проверки и редактирования. Эксперимент выполнен 12.12.2026; численные результаты получены запуском представленных модулей.

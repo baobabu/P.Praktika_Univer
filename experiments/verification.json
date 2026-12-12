@@ -1,9 +1,9 @@
 {
-  "completed_at_utc": "2026-12-12T09:48:45.902356+00:00",
+  "completed_at_utc": "2026-12-12T10:32:57.998774+00:00",
   "root": "C:\\Users\\Svedima\\Desktop\\B24 and Claude\\practice_work\\project",
   "status": "passed",
   "summary_ru": "Проверок: 19; успешно: 19; ошибок: 0. Формальные ограничения перечислены отдельно.",
-  "seconds": 11.290121800033376,
+  "seconds": 11.102945400052704,
   "environment": {
     "python": "3.12.16",
     "platform": "Windows-10-10.0.19045-SP0",
@@ -38,7 +38,7 @@
           "src/web/schema.sql"
         ]
       },
-      "seconds": 0.000829
+      "seconds": 0.000846
     },
     {
       "name": "Импорт зависимостей",
@@ -66,7 +66,7 @@
           "typing_extensions": "4.16.0"
         }
       },
-      "seconds": 0.70355
+      "seconds": 0.688922
     },
     {
       "name": "Чтение manifest",
@@ -195,7 +195,7 @@
         "excluded_original_features": "All original engineered columns excluded. Only raw URL and label are used; features are recomputed without page content, reputation lookup or target-derived probabilities.",
         "network_policy": "Only UCI dataset archive is downloaded. Dataset URLs are never visited or resolved."
       },
-      "seconds": 0.000219
+      "seconds": 0.000194
     },
     {
       "name": "Чтение metadata",
@@ -465,7 +465,7 @@
         "original_validation_selected_model": "model2",
         "model3_evaluation_status": "Повторно используемый диагностический набор; результат не является независимым подтверждением улучшения."
       },
-      "seconds": 0.0003
+      "seconds": 0.000228
     },
     {
       "name": "Чтение метрик",
@@ -1377,7 +1377,7 @@
         },
         "model3_total_seconds": 22.57502019999083
       },
-      "seconds": 0.000524
+      "seconds": 0.000471
     },
     {
       "name": "Чтение model3",
@@ -1748,7 +1748,7 @@
         "completed_at_utc": "2026-12-12T09:33:31.477346+00:00",
         "domain_feature_sha256": "ac3c0841f71921bb029176b8c43e4574256837ec6c9b15bcec3b2cdd8d5feedd"
       },
-      "seconds": 0.000338
+      "seconds": 0.000376
     },
     {
       "name": "SHA-256 артефактов",
@@ -1768,7 +1768,7 @@
         "dataset_npz_note_ru": "Хеш dataset.npz измерен сейчас; независимый эталон в manifest отсутствует. Содержимое сверяется с CSV.",
         "original_models_note_ru": "model1/model2 совпали с хешами, сохраненными в metadata. Отдельной независимой временной аттестации хешей до model3 нет."
       },
-      "seconds": 0.197898
+      "seconds": 0.197783
     },
     {
       "name": "Массивы и разбиение",
@@ -1806,7 +1806,7 @@
           64
         ]
       },
-      "seconds": 0.555894
+      "seconds": 0.549443
     },
     {
       "name": "Источник, очистка и семантика цели",
@@ -1824,7 +1824,7 @@
         "source_to_target": "target = 1 - source_label",
         "feature_csv_matches_npz": true
       },
-      "seconds": 6.46456
+      "seconds": 6.314821
     },
     {
       "name": "Повторное вычисление доменных групп",
@@ -1833,7 +1833,7 @@
         "rows_recomputed": 234886,
         "psl_mode": "offline bundled ICANN, private domains excluded"
       },
-      "seconds": 1.130782
+      "seconds": 1.149351
     },
     {
       "name": "Согласованность выбора и metadata",
@@ -1844,7 +1844,7 @@
         "model3_evaluation": "post_hoc_diagnostic",
         "default_test_metrics_consistent": true
       },
-      "seconds": 0.000851
+      "seconds": 0.001114
     },
     {
       "name": "Перезагрузка и метрики model1",
@@ -1972,7 +1972,7 @@
           }
         }
       },
-      "seconds": 0.911211
+      "seconds": 0.896017
     },
     {
       "name": "Перезагрузка и метрики model2",
@@ -2100,7 +2100,7 @@
           }
         }
       },
-      "seconds": 0.381757
+      "seconds": 0.371212
     },
     {
       "name": "Перезагрузка и метрики model3",
@@ -2228,7 +2228,7 @@
           }
         }
       },
-      "seconds": 0.278998
+      "seconds": 0.272734
     },
     {
       "name": "Признаки и инвариантность model3",
@@ -2266,7 +2266,7 @@
           }
         ]
       },
-      "seconds": 0.094159
+      "seconds": 0.093271
     },
     {
       "name": "Задержка одиночного прогноза",
@@ -2276,32 +2276,32 @@
           "model1": {
             "warmup_calls": 10,
             "measured_calls": 100,
-            "median_ms": 0.1327,
-            "p95_ms": 0.14451499999999998,
-            "min_ms": 0.1298,
-            "max_ms": 0.188
+            "median_ms": 0.1345,
+            "p95_ms": 0.14662,
+            "min_ms": 0.1323,
+            "max_ms": 0.1714
           },
           "model2": {
             "warmup_calls": 10,
             "measured_calls": 100,
-            "median_ms": 0.13395,
-            "p95_ms": 0.14630500000000002,
-            "min_ms": 0.1306,
-            "max_ms": 0.1751
+            "median_ms": 0.13629999999999998,
+            "p95_ms": 0.149145,
+            "min_ms": 0.1336,
+            "max_ms": 0.1888
           },
           "model3": {
             "warmup_calls": 10,
             "measured_calls": 100,
-            "median_ms": 0.18315,
-            "p95_ms": 0.21317999999999995,
-            "min_ms": 0.18,
-            "max_ms": 0.2819
+            "median_ms": 0.18445,
+            "p95_ms": 0.200615,
+            "min_ms": 0.1805,
+            "max_ms": 0.3072
           }
         },
         "scope_ru": "Один вызов ModelService.predict: нормализация, признаки, сеть и результат. Веб-запрос, SQLite и загрузка весов не включены.",
         "network_access_blocked": true
       },
-      "seconds": 0.056332
+      "seconds": 0.05716
     },
     {
       "name": "Схема SQLite в памяти",
@@ -2332,7 +2332,7 @@
         ],
         "database_used": ":memory:"
       },
-      "seconds": 0.001219
+      "seconds": 0.001214
     },
     {
       "name": "Артефакты не изменены аудитом",
@@ -2343,7 +2343,7 @@
         "sha256": {
           "main.py": "c2abade32e81a9ce2ccf4b82e9dc1aac51e73c0bde88ed9493707cffcaaebeb9",
           "requirements.txt": "7e00eec57f6a693fd8c78ce852252295614495fb270b104528b788103d0c5e55",
-          "README.md": "44ce72ce288cb30ef29b632ded4636c1b293198b640184ba5d4b2412645ca1b1",
+          "README.md": "869e48c1ff2e22cf8b12303cd98c87ee98dd81b7873776d066e2b8ab23c10637",
           "experiments/research.ipynb": "20ef5ecc74aec8156a33b64cc08a763f5d836c761eed2954f6d82a5594c31d74",
           "data/manifest.json": "2dcb507142a1f14aded1821dec0cfbf944843530345948842ed92555bfb9ab74",
           "data/raw/phiusiil.zip": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
@@ -2363,7 +2363,7 @@
           "src/web/schema.sql": "0c7034982f9fd7469196b8eaa824ac24ac80a87629841812e948e42133c3f931"
         }
       },
-      "seconds": 0.20181
+      "seconds": 0.201997
     },
     {
       "name": "Подсчет логических строк",
@@ -2371,11 +2371,11 @@
       "details": {
         "method_ru": "Python tokenize: логическая строка до NEWLINE или ;, без комментариев и docstrings; продолжения строк считаются один раз.",
         "categories": {
-          "production": 1574,
+          "production": 1573,
           "verification": 393,
           "tests": 343
         },
-        "total": 2310,
+        "total": 2309,
         "production_threshold": 2000,
         "production_meets_threshold": false,
         "files": [
@@ -2394,8 +2394,8 @@
           {
             "file": "src/ml/analyze.py",
             "category": "production",
-            "logical_lines": 182,
-            "sha256": "d3a38e2070501d6a39d8ad11f329072f67f42a75cb909a5200c6afa809de7e6c"
+            "logical_lines": 181,
+            "sha256": "95b3e7de3a24dcb120d29eb10e0f8b726d0a9ef19c39535975567832e1942e24"
           },
           {
             "file": "src/ml/domain_experiment.py",
@@ -2507,11 +2507,11 @@
           }
         ]
       },
-      "seconds": 0.084535
+      "seconds": 0.083996
     }
   ],
   "warnings_ru": [
-    "Порог 2000 логических строк продуктового Python-кода не достигнут: 1574. Проверочный и тестовый код приведены отдельно.",
+    "Порог 2000 логических строк продуктового Python-кода не достигнут: 1573. Проверочный и тестовый код приведены отдельно.",
     "Проверка хешей model1/model2 подтверждает совпадение с сохраненными metadata, но не заменяет независимую временную аттестацию прежнего состояния.",
     "model3 оценена после изучения исходного test; пересчет подтверждает числа, но не делает эту выборку новым независимым тестом."
   ],

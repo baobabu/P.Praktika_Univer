@@ -107,28 +107,27 @@ def analyze(root: Path, authoring_root: Path | None = None):
 
 
 def render_architecture(destination: Path):
-    """Схема фактически использованных слоев для отчета, без декоративных узлов."""
+    """Схема для печати шириной 166 мм; подписи после вставки не мельче 11 пт."""
     destination.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(12, 4.7))
-    ax.set_xlim(0, 12)
-    ax.set_ylim(0, 4.7)
-    ax.axis("off")
-    ax.text(6, 4.45, "Архитектура глубокой нейронной сети", ha="center", fontsize=16, fontweight="bold")
-    ax.text(6, 3.95, "Модели 1 и 3: три скрытых слоя, 2753 обучаемых параметра", ha="center", fontsize=12)
-    positions = [(.15, "Вход\n64 признака"), (2.55, "Скрытый слой 1\n32 нейрона\nReLU"), (4.95, "Скрытый слой 2\n16 нейронов\nReLU"), (7.35, "Скрытый слой 3\n8 нейронов\nReLU"), (9.75, "Выход\n1 нейрон, sigmoid\nP(фишинг)")]
-    for i, (x, label) in enumerate(positions):
-        patch = FancyBboxPatch((x, 2.45), 2.05, 1.08, boxstyle="round,pad=0.05,rounding_size=0.05", facecolor="#edf3f7" if i < 4 else "#dceadf", edgecolor="#314b5d", linewidth=1.2)
-        ax.add_patch(patch)
-        ax.text(x + 1.025, 2.99, label, ha="center", va="center", fontsize=11)
-        if i < 4:
-            ax.annotate("", xy=(positions[i + 1][0] - .07, 2.99), xytext=(x + 2.1, 2.99), arrowprops={"arrowstyle": "->", "color": "#314b5d", "lw": 1.5})
-    ax.text(6, 1.94, "Модель 2: 64 → 96 → 48 → 24 → 1; ReLU / sigmoid; 12097 параметров", ha="center", fontsize=12)
-    ax.text(6, 1.39, "Модели 1–2: признаки полного URL. Модель 3: имя узла без www, пути и запроса.", ha="center", fontsize=11)
-    ax.text(6, .9, "Масштабирование по обучению → ограничение [−8; 8] → прямой проход", ha="center", fontsize=11)
-    ax.text(6, .42, "Обучение: бинарная кросс-энтропия + L2; Adam; фиксированный порог 0,5", ha="center", fontsize=11)
-    fig.tight_layout(pad=.4)
-    fig.savefig(destination / "neural_architecture.png", dpi=180, bbox_inches="tight")
-    plt.close(fig)
+    with plt.rc_context({"font.family": "Times New Roman", "font.size": 12}):
+        fig = plt.figure(figsize=(6.7, 3.7))
+        ax = fig.add_axes((0, 0, 1, 1))
+        ax.set_xlim(0, 6.7)
+        ax.set_ylim(0, 3.7)
+        ax.axis("off")
+        ax.text(3.35, 3.40, "Архитектура глубокой нейронной сети", ha="center", fontsize=15, fontweight="bold")
+        ax.text(3.35, 3.02, "Модели 1 и 3: 2753 обучаемых параметра", ha="center", fontsize=13)
+        positions = [(.15, "Вход\n64 признака"), (1.46, "Скрытый 1\n32, ReLU"), (2.77, "Скрытый 2\n16, ReLU"), (4.08, "Скрытый 3\n8, ReLU"), (5.39, "Выход: 1\nsigmoid\nP(фишинг)")]
+        for i, (x, label) in enumerate(positions):
+            patch = FancyBboxPatch((x, 1.78), 1.10, .91, boxstyle="round,pad=0.025,rounding_size=0.025", facecolor="#edf3f7" if i < 4 else "#dceadf", edgecolor="#314b5d", linewidth=1)
+            ax.add_patch(patch)
+            ax.text(x + .55, 2.235, label, ha="center", va="center", fontsize=12, linespacing=1.25)
+            if i < 4:
+                ax.annotate("", xy=(positions[i + 1][0] - .035, 2.235), xytext=(x + 1.135, 2.235), arrowprops={"arrowstyle": "->", "color": "#314b5d", "lw": 1.1, "shrinkA": 0, "shrinkB": 0})
+        ax.text(3.35, 1.28, "Модель 2: 64 → 96 → 48 → 24 → 1\n12 097 параметров, ReLU / sigmoid", ha="center", va="center", fontsize=13, linespacing=1.3)
+        ax.text(3.35, .50, "Модели 1–2: признаки полного URL\nМодель 3: имя узла без www", ha="center", va="center", fontsize=12, linespacing=1.3)
+        fig.savefig(destination / "neural_architecture.png", dpi=300)
+        plt.close(fig)
 
 
 def render_model3_confusion(destination: Path, test_metrics: dict):
