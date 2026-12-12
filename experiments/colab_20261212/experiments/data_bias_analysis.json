@@ -1,0 +1,25 @@
+{
+  "analysis_type": "post-hoc descriptive diagnostic; not used to retune the saved models",
+  "class_profiles": [
+    {
+      "class": "legitimate",
+      "rows": 134849,
+      "https_fraction": 1.0,
+      "www_fraction": 1.0,
+      "root_path_fraction": 1.0,
+      "query_fraction": 0.0,
+      "mean_url_length": 28.228596430081055
+    },
+    {
+      "class": "phishing",
+      "rows": 100037,
+      "https_fraction": 0.48523046472805065,
+      "www_fraction": 0.41594609994302106,
+      "root_path_fraction": 0.7274608394893889,
+      "query_fraction": 0.06068754560812499,
+      "mean_url_length": 46.6581964673071
+    }
+  ],
+  "finding_ru": "Все сохраненные легитимные URL имеют HTTPS, www и корневой путь; тестовая метрика отражает сильные особенности формирования набора.",
+  "new_url_labels_assigned": false
+}

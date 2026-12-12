@@ -1,0 +1,1370 @@
+{
+  "schema_version": 1,
+  "validated_at_utc": "2026-12-12T12:57:20.187079+00:00",
+  "status": "PASS_WITH_NOTES",
+  "checks": {
+    "source_snapshot_all_hashes_match": true,
+    "dataset_arrays_identical_to_original": true,
+    "domain_feature_arrays_identical_to_original": true,
+    "processed_feature_tables_equivalent_to_1e_12": true,
+    "all_models_hashes_match_metadata_and_run": true,
+    "all_test_metrics_reproduced": true,
+    "all_scalers_derived_from_training_only": true,
+    "splits_disjoint_and_complete": true,
+    "three_models_have_valid_3fold_cv_records": true,
+    "environment_consistent_and_cloud_specific": true,
+    "cloud_artifacts_unchanged": true,
+    "local_data_models_experiments_unchanged": true
+  },
+  "cloud_root": "C:\\Users\\Svedima\\Desktop\\B24 and Claude\\practice_work\\cloud_runs\\colab_20261212",
+  "original_root": "C:\\Users\\Svedima\\Desktop\\B24 and Claude\\practice_work\\project",
+  "cloud_manifest_sha256": "d13e7b78d80ea0634c872c394d075238da44e0bc2906c6c9a2ae394c647fe838",
+  "source_commit": "ea4f290347cc561fec535b0cf9dc2a206efd4370",
+  "source_snapshot": {
+    "requirements.txt": {
+      "expected": "7e00eec57f6a693fd8c78ce852252295614495fb270b104528b788103d0c5e55",
+      "actual": "7e00eec57f6a693fd8c78ce852252295614495fb270b104528b788103d0c5e55",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/__init__.py": {
+      "expected": "4fe41d5613979bd0092fc012d4eaa8beed69969541562aa2e8fd449b59774032",
+      "actual": "4fe41d5613979bd0092fc012d4eaa8beed69969541562aa2e8fd449b59774032",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/analyze.py": {
+      "expected": "1d618ebfcae8313efa5988d1c957c5b985df45a89faa4ec364b0115a300073a7",
+      "actual": "1d618ebfcae8313efa5988d1c957c5b985df45a89faa4ec364b0115a300073a7",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/baseline.py": {
+      "expected": "0925b771a78a4594681a3e140c0416460a9b7a385953505b064a0c8927573cfa",
+      "actual": "0925b771a78a4594681a3e140c0416460a9b7a385953505b064a0c8927573cfa",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/cleaning_experiment.py": {
+      "expected": "22201381a5d9fa664d0c82770dcdc308060c4397f435172b607707acac85e5aa",
+      "actual": "22201381a5d9fa664d0c82770dcdc308060c4397f435172b607707acac85e5aa",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/cloud_run.py": {
+      "expected": "1165678bf09b5ed02dec7e215199695073df5c8472acee1da0169459a3600a65",
+      "actual": "1165678bf09b5ed02dec7e215199695073df5c8472acee1da0169459a3600a65",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/compare_algorithms.py": {
+      "expected": "e279833d286695c568867fd43a45c0e33a1a065c6ee3ce667debab71862d0746",
+      "actual": "e279833d286695c568867fd43a45c0e33a1a065c6ee3ce667debab71862d0746",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/domain_experiment.py": {
+      "expected": "5ee99d1156964dca8771406ad8453378eb573012e2874c9e976576a1bc7eb9e0",
+      "actual": "5ee99d1156964dca8771406ad8453378eb573012e2874c9e976576a1bc7eb9e0",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/external_evaluate.py": {
+      "expected": "a62095c00265ef82b64b62b899b1c9914ce86f582c60eb646113dd65818ca789",
+      "actual": "a62095c00265ef82b64b62b899b1c9914ce86f582c60eb646113dd65818ca789",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/features.py": {
+      "expected": "479e2ee950379b922a161d7c70a75392c1dcce116e3ffd59a9cca681251b04c8",
+      "actual": "479e2ee950379b922a161d7c70a75392c1dcce116e3ffd59a9cca681251b04c8",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/inference.py": {
+      "expected": "07d196db7d4deaf70da4dc2d81076060b155329da012d0ddb18808027af23d4a",
+      "actual": "07d196db7d4deaf70da4dc2d81076060b155329da012d0ddb18808027af23d4a",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/metrics.py": {
+      "expected": "af8e9aaf08fbd67bd62ae2d54b5fa63710b27697545da9cac87aed9fb564f0ba",
+      "actual": "af8e9aaf08fbd67bd62ae2d54b5fa63710b27697545da9cac87aed9fb564f0ba",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/network.py": {
+      "expected": "d20a5304aaa4bed152eb850a93934d4ed9daf7b9f9d010b14025b647bfd08ded",
+      "actual": "d20a5304aaa4bed152eb850a93934d4ed9daf7b9f9d010b14025b647bfd08ded",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/prepare.py": {
+      "expected": "9a1fe21375bbd23a7b8605cd83b8b82796ef75cd68049a432efcf1951e7b97f4",
+      "actual": "9a1fe21375bbd23a7b8605cd83b8b82796ef75cd68049a432efcf1951e7b97f4",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/research_catalog.py": {
+      "expected": "419214941dfd224868738efc1163efa50e449363f24c74fe2d2d928db89b6d2d",
+      "actual": "419214941dfd224868738efc1163efa50e449363f24c74fe2d2d928db89b6d2d",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/research_notebook.py": {
+      "expected": "75b1024e0f8814ba7aaff7bdd999fd257f2ea7ab91a840d88d1304ce0cf22223",
+      "actual": "75b1024e0f8814ba7aaff7bdd999fd257f2ea7ab91a840d88d1304ce0cf22223",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/research_summary.py": {
+      "expected": "91bb360f7b1f60a64671f532fb20576a8add63108ff01c9e79a54dfbfdd22092",
+      "actual": "91bb360f7b1f60a64671f532fb20576a8add63108ff01c9e79a54dfbfdd22092",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/service.py": {
+      "expected": "84eb6875a245551b1b0c2c3b9ccdc37740bb2702d2ac6aeb7fada05d2eb2eaa0",
+      "actual": "84eb6875a245551b1b0c2c3b9ccdc37740bb2702d2ac6aeb7fada05d2eb2eaa0",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/ml/train.py": {
+      "expected": "39d21399ae32c36501662b3347cd468ffe515496d48f35d1018989552bbf957b",
+      "actual": "39d21399ae32c36501662b3347cd468ffe515496d48f35d1018989552bbf957b",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/verification/__init__.py": {
+      "expected": "2eca32959bb7fb3e8ec8c7a001f18a7db6c206c4d4fd15293bf3951c272ea63b",
+      "actual": "2eca32959bb7fb3e8ec8c7a001f18a7db6c206c4d4fd15293bf3951c272ea63b",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/verification/audit.py": {
+      "expected": "9ff71391ae40539657e38d060f815425a67eadeb69b8cd5b0788bb9657298a37",
+      "actual": "9ff71391ae40539657e38d060f815425a67eadeb69b8cd5b0788bb9657298a37",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/verification/checks.py": {
+      "expected": "16fc7e11e9a2f21c164759b0c8fbeffdc0555bc8f1d7b68fa07b3e82c1b2437d",
+      "actual": "16fc7e11e9a2f21c164759b0c8fbeffdc0555bc8f1d7b68fa07b3e82c1b2437d",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/verification/code_count.py": {
+      "expected": "dcc9c2cea7934b3291d2e69337650dfa43139b80e320c63acc74602245b5b391",
+      "actual": "dcc9c2cea7934b3291d2e69337650dfa43139b80e320c63acc74602245b5b391",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/web/__init__.py": {
+      "expected": "ed441ba0431aafcf447ce0e235497005521be03a06857269956172a8bd55c2d0",
+      "actual": "ed441ba0431aafcf447ce0e235497005521be03a06857269956172a8bd55c2d0",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    },
+    "src/web/app.py": {
+      "expected": "86540ebfa965b9f6bd87e094ccbbc00bb29388ceeedbd264a23229c1e1a3d897",
+      "actual": "86540ebfa965b9f6bd87e094ccbbc00bb29388ceeedbd264a23229c1e1a3d897",
+      "matches_manifest": true,
+      "same_as_current_local_file": true
+    }
+  },
+  "data_file_comparison": {
+    "data/manifest.json": {
+      "cloud_sha256": "d821046f8a2e78cfde3aa0b1f2fb5a961f21756ad53fc56d5839ae1a9abaeead",
+      "local_sha256": "2dcb507142a1f14aded1821dec0cfbf944843530345948842ed92555bfb9ab74",
+      "file_bytes_identical": false
+    },
+    "data/processed/dataset.npz": {
+      "cloud_sha256": "802d5a88398b09697b683c738a38605c52064f7c9eac3d3bcd181621b873c190",
+      "local_sha256": "0e833c71a476cf567516987c776e89e2a518c807413b1995ac99cd799a674e03",
+      "file_bytes_identical": false
+    },
+    "data/processed/domain_features.npz": {
+      "cloud_sha256": "fef51edf67ebb7b41c1e255e24073cc5d9d500836c37e4383f2a8488ad01ae38",
+      "local_sha256": "ac3c0841f71921bb029176b8c43e4574256837ec6c9b15bcec3b2cdd8d5feedd",
+      "file_bytes_identical": false
+    },
+    "data/processed/excluded.csv": {
+      "cloud_sha256": "e0d0757a3a79602d4a343fbb109179df1a695fe3b26e5ce96f0dfb75e6958c66",
+      "local_sha256": "f58a413b005c7b67b05597c3f248d3696e174d9e05b3f5dba09b4ff97b97771b",
+      "file_bytes_identical": false
+    },
+    "data/processed/url_features.csv.gz": {
+      "cloud_sha256": "4380583b33bdd64234d543c890e57d22dc0ee7871fd39727dba6b13dbe691bc3",
+      "local_sha256": "5a34e9c953497d00427406780571ec716259396930f18c68b77ef58a6c3daa43",
+      "file_bytes_identical": false
+    },
+    "data/raw/phiusiil.zip": {
+      "cloud_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+      "local_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+      "file_bytes_identical": true
+    },
+    "data/raw/PhiUSIIL_Phishing_URL_Dataset.csv": {
+      "cloud_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+      "local_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+      "file_bytes_identical": true
+    }
+  },
+  "dataset_npz": {
+    "file_sha_equal": false,
+    "cloud_sha256": "802d5a88398b09697b683c738a38605c52064f7c9eac3d3bcd181621b873c190",
+    "local_sha256": "0e833c71a476cf567516987c776e89e2a518c807413b1995ac99cd799a674e03",
+    "keys_equal": true,
+    "arrays": {
+      "groups": {
+        "present_in_both": true,
+        "shape": [
+          234886
+        ],
+        "dtype": "<U60",
+        "equal": true,
+        "array_bytes_equal": true
+      },
+      "test": {
+        "present_in_both": true,
+        "shape": [
+          37542
+        ],
+        "dtype": "int64",
+        "equal": true,
+        "array_bytes_equal": true
+      },
+      "train": {
+        "present_in_both": true,
+        "shape": [
+          159967
+        ],
+        "dtype": "int64",
+        "equal": true,
+        "array_bytes_equal": true
+      },
+      "validation": {
+        "present_in_both": true,
+        "shape": [
+          37377
+        ],
+        "dtype": "int64",
+        "equal": true,
+        "array_bytes_equal": true
+      },
+      "x": {
+        "present_in_both": true,
+        "shape": [
+          234886,
+          64
+        ],
+        "dtype": "float32",
+        "equal": true,
+        "array_bytes_equal": true
+      },
+      "y": {
+        "present_in_both": true,
+        "shape": [
+          234886
+        ],
+        "dtype": "int8",
+        "equal": true,
+        "array_bytes_equal": true
+      }
+    },
+    "all_arrays_identical": true
+  },
+  "domain_features_npz": {
+    "file_sha_equal": false,
+    "cloud_sha256": "fef51edf67ebb7b41c1e255e24073cc5d9d500836c37e4383f2a8488ad01ae38",
+    "local_sha256": "ac3c0841f71921bb029176b8c43e4574256837ec6c9b15bcec3b2cdd8d5feedd",
+    "keys_equal": true,
+    "arrays": {
+      "x": {
+        "present_in_both": true,
+        "shape": [
+          234886,
+          64
+        ],
+        "dtype": "float32",
+        "equal": true,
+        "array_bytes_equal": true
+      }
+    },
+    "all_arrays_identical": true
+  },
+  "processed_csv_comparison": {
+    "decompressed_bytes_identical": false,
+    "identical_after_crlf_to_lf": false,
+    "cloud_decompressed_sha256": "cf079dfde93d6d7baa40a9d501e1120e6297d435a78020d8a42262f011ab9681",
+    "local_decompressed_sha256": "d7e0cd1b8cdc052812515b84ad64181863693f21f48d35e9329b896ffece3bbe",
+    "pandas_tables_equal": false,
+    "shape": [
+      234886,
+      69
+    ],
+    "differing_columns": {
+      "query_entropy": {
+        "differing_cells": 3,
+        "max_absolute_difference": 8.881784197001252e-16,
+        "within_absolute_tolerance_1e_12": true,
+        "row_indices": [
+          9518,
+          9559,
+          216960
+        ]
+      },
+      "url_entropy": {
+        "differing_cells": 1,
+        "max_absolute_difference": 8.881784197001252e-16,
+        "within_absolute_tolerance_1e_12": true,
+        "row_indices": [
+          50523
+        ]
+      }
+    },
+    "equivalent_with_numeric_absolute_tolerance_1e_12": true
+  },
+  "split_validation": {
+    "rows": {
+      "train": 159967,
+      "validation": 37377,
+      "test": 37542
+    },
+    "groups": {
+      "train": 122852,
+      "validation": 26325,
+      "test": 26326
+    },
+    "index_union_covers_all_rows": true,
+    "group_overlaps": {
+      "train/validation": 0,
+      "train/test": 0,
+      "validation/test": 0
+    }
+  },
+  "test_metrics_validation": {
+    "model1": {
+      "sha256": "18bc877e1dc796f500ebd7203a027390d743082917cdead2e697c681485d8ddf",
+      "metadata_sha_matches": true,
+      "cloud_run_sha_matches": true,
+      "same_file_as_original_local_model": false,
+      "test_rows": 37542,
+      "threshold": 0.5,
+      "recomputed_test": {
+        "confusion_matrix": [
+          [
+            20362,
+            6
+          ],
+          [
+            95,
+            17079
+          ]
+        ],
+        "accuracy": 0.9973096798252624,
+        "precision": 0.9996488147497805,
+        "recall": 0.9944683824385699,
+        "f1": 0.9970518695817158,
+        "roc_auc": 0.9984448386213984,
+        "pr_auc": 0.998813278815085
+      },
+      "difference_from_cloud_metrics": {
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.0,
+        "pr_auc": 0.0
+      },
+      "confusion_exact_match": true,
+      "all_metrics_match_within_1e_8": true,
+      "scaler_mean_matches_train_exactly": true,
+      "scaler_scale_matches_train_exactly": true,
+      "best_epoch": 11,
+      "difference_from_original_local_metrics": {
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.0,
+        "pr_auc": 0.0
+      },
+      "weight_array_comparison_to_local": {
+        "file_sha_equal": false,
+        "cloud_sha256": "18bc877e1dc796f500ebd7203a027390d743082917cdead2e697c681485d8ddf",
+        "local_sha256": "a82f5d066fb19ec7ee1f1a4f8c99f1e3f498d9c88e3b0a40c3afe67eefb7d7bf",
+        "keys_equal": true,
+        "arrays": {
+          "b0": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              32
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "b1": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "b2": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              8
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "b3": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "mean": {
+            "present_in_both": true,
+            "shape": [
+              64
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "scale": {
+            "present_in_both": true,
+            "shape": [
+              64
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "seed": {
+            "present_in_both": true,
+            "shape": [
+              1
+            ],
+            "dtype": "int64",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "sizes": {
+            "present_in_both": true,
+            "shape": [
+              5
+            ],
+            "dtype": "int64",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w0": {
+            "present_in_both": true,
+            "shape": [
+              64,
+              32
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w1": {
+            "present_in_both": true,
+            "shape": [
+              32,
+              16
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w2": {
+            "present_in_both": true,
+            "shape": [
+              16,
+              8
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w3": {
+            "present_in_both": true,
+            "shape": [
+              8,
+              1
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          }
+        },
+        "all_arrays_identical": true
+      }
+    },
+    "model2": {
+      "sha256": "58b35f36068e69a99b78f922921b1b7134fac63cff25872cb3d933a534aa283f",
+      "metadata_sha_matches": true,
+      "cloud_run_sha_matches": true,
+      "same_file_as_original_local_model": false,
+      "test_rows": 37542,
+      "threshold": 0.5,
+      "recomputed_test": {
+        "confusion_matrix": [
+          [
+            20365,
+            3
+          ],
+          [
+            100,
+            17074
+          ]
+        ],
+        "accuracy": 0.9972564061584359,
+        "precision": 0.9998243251156527,
+        "recall": 0.9941772446721788,
+        "f1": 0.9969927885317217,
+        "roc_auc": 0.9984645484537863,
+        "pr_auc": 0.9988395500500395
+      },
+      "difference_from_cloud_metrics": {
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.0,
+        "pr_auc": 0.0
+      },
+      "confusion_exact_match": true,
+      "all_metrics_match_within_1e_8": true,
+      "scaler_mean_matches_train_exactly": true,
+      "scaler_scale_matches_train_exactly": true,
+      "best_epoch": 14,
+      "difference_from_original_local_metrics": {
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.0,
+        "pr_auc": 0.0
+      },
+      "weight_array_comparison_to_local": {
+        "file_sha_equal": false,
+        "cloud_sha256": "58b35f36068e69a99b78f922921b1b7134fac63cff25872cb3d933a534aa283f",
+        "local_sha256": "b334ac4f78b06dcf01edb0df16279fe75508adc77bd34cd200e5a187ed3c4e1f",
+        "keys_equal": true,
+        "arrays": {
+          "b0": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              96
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "b1": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              48
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "b2": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              24
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "b3": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "mean": {
+            "present_in_both": true,
+            "shape": [
+              64
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "scale": {
+            "present_in_both": true,
+            "shape": [
+              64
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "seed": {
+            "present_in_both": true,
+            "shape": [
+              1
+            ],
+            "dtype": "int64",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "sizes": {
+            "present_in_both": true,
+            "shape": [
+              5
+            ],
+            "dtype": "int64",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w0": {
+            "present_in_both": true,
+            "shape": [
+              64,
+              96
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w1": {
+            "present_in_both": true,
+            "shape": [
+              96,
+              48
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w2": {
+            "present_in_both": true,
+            "shape": [
+              48,
+              24
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w3": {
+            "present_in_both": true,
+            "shape": [
+              24,
+              1
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          }
+        },
+        "all_arrays_identical": true
+      }
+    },
+    "model3": {
+      "sha256": "4280009604df167c9c1ca820c6b6b2fc690fe7b3925abfbfbbc0235b433a1292",
+      "metadata_sha_matches": true,
+      "cloud_run_sha_matches": true,
+      "same_file_as_original_local_model": false,
+      "test_rows": 37542,
+      "threshold": 0.5,
+      "recomputed_test": {
+        "confusion_matrix": [
+          [
+            19302,
+            1066
+          ],
+          [
+            4854,
+            12320
+          ]
+        ],
+        "accuracy": 0.8423099461935966,
+        "precision": 0.9203645599880472,
+        "recall": 0.7173634563875626,
+        "f1": 0.806282722513089,
+        "roc_auc": 0.8903123913950928,
+        "pr_auc": 0.9079697620593861
+      },
+      "difference_from_cloud_metrics": {
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.0,
+        "pr_auc": 0.0
+      },
+      "confusion_exact_match": true,
+      "all_metrics_match_within_1e_8": true,
+      "scaler_mean_matches_train_exactly": true,
+      "scaler_scale_matches_train_exactly": true,
+      "best_epoch": 23,
+      "difference_from_original_local_metrics": {
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.0,
+        "pr_auc": 0.0
+      },
+      "weight_array_comparison_to_local": {
+        "file_sha_equal": false,
+        "cloud_sha256": "4280009604df167c9c1ca820c6b6b2fc690fe7b3925abfbfbbc0235b433a1292",
+        "local_sha256": "59a00b89e0a1087f9b0e66fdb97756ac045230bdc52d4d3568f58e6a0db6acdf",
+        "keys_equal": true,
+        "arrays": {
+          "b0": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              32
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "b1": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "b2": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              8
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "b3": {
+            "present_in_both": true,
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "mean": {
+            "present_in_both": true,
+            "shape": [
+              64
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "scale": {
+            "present_in_both": true,
+            "shape": [
+              64
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "seed": {
+            "present_in_both": true,
+            "shape": [
+              1
+            ],
+            "dtype": "int64",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "sizes": {
+            "present_in_both": true,
+            "shape": [
+              5
+            ],
+            "dtype": "int64",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w0": {
+            "present_in_both": true,
+            "shape": [
+              64,
+              32
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w1": {
+            "present_in_both": true,
+            "shape": [
+              32,
+              16
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w2": {
+            "present_in_both": true,
+            "shape": [
+              16,
+              8
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          },
+          "w3": {
+            "present_in_both": true,
+            "shape": [
+              8,
+              1
+            ],
+            "dtype": "float32",
+            "equal": true,
+            "array_bytes_equal": true
+          }
+        },
+        "all_arrays_identical": true
+      }
+    }
+  },
+  "cross_validation_records": {
+    "subset_rows_reconstructed": 45000,
+    "subset_groups_reconstructed": 38235,
+    "subset_index_sha256": "71b22793afcf5ab0beff1af064df1a5fcec5cbac5c873542d41de47c72cbd800",
+    "subset_uses_only_train": true,
+    "models": {
+      "model1": {
+        "fold_count": 3,
+        "subset_counts_match": true,
+        "folds": [
+          {
+            "fold": 1,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "row_counts_match": true,
+            "validation_class_counts": [
+              9708,
+              5292
+            ],
+            "confusion_class_counts_match": true,
+            "domain_overlap": 0
+          },
+          {
+            "fold": 2,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "row_counts_match": true,
+            "validation_class_counts": [
+              9681,
+              5319
+            ],
+            "confusion_class_counts_match": true,
+            "domain_overlap": 0
+          },
+          {
+            "fold": 3,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "row_counts_match": true,
+            "validation_class_counts": [
+              9693,
+              5307
+            ],
+            "confusion_class_counts_match": true,
+            "domain_overlap": 0
+          }
+        ],
+        "aggregates": {
+          "accuracy": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "precision": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "recall": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "f1": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "roc_auc": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "pr_auc": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          }
+        }
+      },
+      "model2": {
+        "fold_count": 3,
+        "subset_counts_match": true,
+        "folds": [
+          {
+            "fold": 1,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "row_counts_match": true,
+            "validation_class_counts": [
+              9708,
+              5292
+            ],
+            "confusion_class_counts_match": true,
+            "domain_overlap": 0
+          },
+          {
+            "fold": 2,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "row_counts_match": true,
+            "validation_class_counts": [
+              9681,
+              5319
+            ],
+            "confusion_class_counts_match": true,
+            "domain_overlap": 0
+          },
+          {
+            "fold": 3,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "row_counts_match": true,
+            "validation_class_counts": [
+              9693,
+              5307
+            ],
+            "confusion_class_counts_match": true,
+            "domain_overlap": 0
+          }
+        ],
+        "aggregates": {
+          "accuracy": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "precision": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "recall": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "f1": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "roc_auc": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "pr_auc": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          }
+        }
+      },
+      "model3": {
+        "fold_count": 3,
+        "subset_counts_match": true,
+        "folds": [
+          {
+            "fold": 1,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "row_counts_match": true,
+            "validation_class_counts": [
+              9708,
+              5292
+            ],
+            "confusion_class_counts_match": true,
+            "domain_overlap": 0
+          },
+          {
+            "fold": 2,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "row_counts_match": true,
+            "validation_class_counts": [
+              9681,
+              5319
+            ],
+            "confusion_class_counts_match": true,
+            "domain_overlap": 0
+          },
+          {
+            "fold": 3,
+            "training_rows": 30000,
+            "validation_rows": 15000,
+            "row_counts_match": true,
+            "validation_class_counts": [
+              9693,
+              5307
+            ],
+            "confusion_class_counts_match": true,
+            "domain_overlap": 0
+          }
+        ],
+        "aggregates": {
+          "accuracy": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "precision": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "recall": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "f1": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "roc_auc": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          },
+          "pr_auc": {
+            "mean_matches": true,
+            "std_matches_ddof1": true
+          }
+        }
+      }
+    },
+    "metrics_and_cross_validation_file_equal": true,
+    "model3_diagnostic_cv_equal": true
+  },
+  "environment_validation": {
+    "environment": {
+      "python": "3.13.18",
+      "python_executable": "/content/practice-venv/bin/python",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "physical_cores": 1,
+      "logical_processors": 2,
+      "affinity_processors": 2,
+      "memory_total_kib": 13286932,
+      "cpu_count_scope": "processors/cores exposed to this OS; not provider hardware inventory",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "tldextract": "5.4.0",
+        "threadpoolctl": "3.8.0",
+        "joblib": "1.6.0",
+        "Flask": "3.1.3"
+      },
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 2,
+          "prefix": "libscipy_openblas",
+          "filepath": "/content/practice-venv/lib/python3.13/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+          "version": "0.3.31.dev",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 2,
+          "prefix": "libgomp",
+          "filepath": "/content/practice-venv/lib/python3.13/site-packages/scikit_learn.libs/libgomp-6a29c32d.so.1.0.0",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 2,
+          "prefix": "libscipy_openblas",
+          "filepath": "/content/practice-venv/lib/python3.13/site-packages/numpy.libs/libscipy_openblas64_-4b78795a.so",
+          "version": "0.3.34.237.2",
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ],
+      "blas_threads_max": 2,
+      "OPENBLAS_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "accelerator": "CPU",
+      "gpu_used": false,
+      "colab_marker_names": [
+        "COLAB_RELEASE_TAG",
+        "COLAB_BACKEND_VERSION",
+        "COLAB_JUPYTER_IP",
+        "COLAB_JUPYTER_TRANSPORT"
+      ],
+      "colab_runtime_detected": true,
+      "provider_detection": "Linux + /content + known Colab environment marker; UI observation retained separately"
+    },
+    "identical_in_metrics": true,
+    "identical_in_model_metadata": true,
+    "identical_in_chapter_facts": true,
+    "cpu_is_cloud_xeon_not_old_i7": true,
+    "python_is_31318": true,
+    "blas_threads_all_two": true,
+    "colab_markers_present": 4,
+    "cloud_status_completed": true
+  },
+  "notebooks": {
+    "colab_session.ipynb": {
+      "file_sha256": "b7da7133c4d99f06c5bc4f14cd2d10b7b2f25df25f5b6421636b4ac0135aedd4",
+      "cell_count": 6,
+      "code_cell_count": 5,
+      "all_code_cells_have_outputs": true,
+      "all_execution_counts_null": true,
+      "executionInfo_anywhere_in_json": false,
+      "cells": [
+        {
+          "cell_index": 1,
+          "execution_count": null,
+          "executionInfo": null,
+          "execution_timestamps": null,
+          "outputId_present": true,
+          "colab_metadata_present": true,
+          "output_types": [
+            "stream"
+          ],
+          "stream_characters": 398,
+          "error_outputs": 0
+        },
+        {
+          "cell_index": 2,
+          "execution_count": null,
+          "executionInfo": null,
+          "execution_timestamps": null,
+          "outputId_present": true,
+          "colab_metadata_present": true,
+          "output_types": [
+            "stream"
+          ],
+          "stream_characters": 11059,
+          "error_outputs": 0
+        },
+        {
+          "cell_index": 3,
+          "execution_count": null,
+          "executionInfo": null,
+          "execution_timestamps": null,
+          "outputId_present": true,
+          "colab_metadata_present": true,
+          "output_types": [
+            "stream"
+          ],
+          "stream_characters": 32605,
+          "error_outputs": 0
+        },
+        {
+          "cell_index": 4,
+          "execution_count": null,
+          "executionInfo": null,
+          "execution_timestamps": null,
+          "outputId_present": true,
+          "colab_metadata_present": true,
+          "output_types": [
+            "stream"
+          ],
+          "stream_characters": 3636,
+          "error_outputs": 0
+        },
+        {
+          "cell_index": 5,
+          "execution_count": null,
+          "executionInfo": null,
+          "execution_timestamps": null,
+          "outputId_present": true,
+          "colab_metadata_present": true,
+          "output_types": [
+            "display_data",
+            "display_data"
+          ],
+          "stream_characters": 0,
+          "error_outputs": 0
+        }
+      ],
+      "execution_method": null,
+      "output_contains_completed_status": true,
+      "output_contains_colab_kind": true,
+      "output_contains_cpu_xeon": true,
+      "output_contains_python_31318": true
+    },
+    "cloud_executed.ipynb": {
+      "file_sha256": "eb75c08e1b8631d07a96624a56685a2ede1749d26ce0cfec2b725cad251abccb",
+      "cell_count": 10,
+      "code_cell_count": 4,
+      "all_code_cells_have_outputs": true,
+      "all_execution_counts_null": false,
+      "executionInfo_anywhere_in_json": false,
+      "cells": [
+        {
+          "cell_index": 1,
+          "execution_count": 1,
+          "executionInfo": null,
+          "execution_timestamps": {
+            "started_at_utc": "2026-12-12T12:39:24.497035+00:00",
+            "completed_at_utc": "2026-12-12T12:39:24.521888+00:00"
+          },
+          "outputId_present": false,
+          "colab_metadata_present": false,
+          "output_types": [
+            "stream"
+          ],
+          "stream_characters": 2057,
+          "error_outputs": 0
+        },
+        {
+          "cell_index": 3,
+          "execution_count": 2,
+          "executionInfo": null,
+          "execution_timestamps": {
+            "started_at_utc": "2026-12-12T12:39:24.683821+00:00",
+            "completed_at_utc": "2026-12-12T12:40:48.930683+00:00"
+          },
+          "outputId_present": false,
+          "colab_metadata_present": false,
+          "output_types": [
+            "stream"
+          ],
+          "stream_characters": 4236,
+          "error_outputs": 0
+        },
+        {
+          "cell_index": 5,
+          "execution_count": 3,
+          "executionInfo": null,
+          "execution_timestamps": {
+            "started_at_utc": "2026-12-12T12:40:48.930766+00:00",
+            "completed_at_utc": "2026-12-12T12:42:13.364498+00:00"
+          },
+          "outputId_present": false,
+          "colab_metadata_present": false,
+          "output_types": [
+            "stream"
+          ],
+          "stream_characters": 19267,
+          "error_outputs": 0
+        },
+        {
+          "cell_index": 6,
+          "execution_count": 4,
+          "executionInfo": null,
+          "execution_timestamps": {
+            "started_at_utc": "2026-12-12T12:42:13.376622+00:00",
+            "completed_at_utc": "2026-12-12T12:42:13.380603+00:00"
+          },
+          "outputId_present": false,
+          "colab_metadata_present": false,
+          "output_types": [
+            "stream"
+          ],
+          "stream_characters": 5903,
+          "error_outputs": 0
+        }
+      ],
+      "execution_method": "actual Python exec in the runner process; no synthetic outputs",
+      "output_contains_completed_status": false,
+      "output_contains_colab_kind": false,
+      "output_contains_cpu_xeon": true,
+      "output_contains_python_31318": true
+    }
+  },
+  "validation_environment": {
+    "python": "3.12.16",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "C:\\Users\\Svedima\\Desktop\\B24 and Claude\\practice_work\\runtime\\numpy.libs\\libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+        "version": "0.3.34.237.2",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "vcomp",
+        "filepath": "C:\\Users\\Svedima\\Desktop\\B24 and Claude\\practice_work\\runtime\\sklearn\\.libs\\vcomp140.dll",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "C:\\Users\\Svedima\\Desktop\\B24 and Claude\\practice_work\\runtime\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ]
+  },
+  "limitations": [
+    "Веса CV folds не сохраняются: проверены наличие, арифметика агрегатов, доменные разбиения и класс/число строк; fold inference повторно не вычислялся.",
+    "Тестовые показатели пересчитаны независимым NumPy forward по облачным NPZ и sklearn, без вызова обучения или функций оценки проекта.",
+    "Допуск AP/ROC и остальных скалярных метрик 1e-8 допускает платформенные float32 различия; матрицы ошибок сравниваются точно.",
+    "UI export сохраняет outputs/outputId, но execution_count=null и executionInfo отсутствует. Эти поля не исправлялись и не выдумывались.",
+    "Облачный повтор использует прежний test и не является новой независимой оценкой качества; внешняя frozen-оценка не переносится на новые веса.",
+    "URL feature CSV не идентичен: 4 float64 entropy ячейки отличаются максимум на 8.881784197001252e-16; все используемые при обучении float32 массивы побайтово идентичны.",
+    "NPZ контейнеры не имеют одинаковых SHA между платформами, хотя сравнение показывает идентичность массивов dataset/domain_features. Это нельзя описывать как побайтовую идентичность самих NPZ файлов."
+  ],
+  "publication_deduplication": {
+    "raw_archive_and_csv_bytes_identical": true,
+    "source_snapshot_files_identical_to_current_local": true,
+    "can_omit_duplicate_raw_and_source_if_commit_and_hashes_retained": true,
+    "processed_files_are_not_byte_identical": true,
+    "recommendation_ru": "Для компактной публикации допустимо не дублировать исходный ZIP/CSV и снимок src/requirements: их SHA совпадают. Сохранить облачный manifest, модели, результаты, оба notebook и commit/хеши. Полный облачный архив оставить как первичный результат; отсутствие processed в компактной публикации явно обозначить, поскольку их файлы не побайтовые дубликаты."
+  },
+  "training_performed": false,
+  "network_requested": false
+}

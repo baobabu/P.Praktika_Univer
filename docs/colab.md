@@ -2,6 +2,10 @@
 
 Автор: Бочаров Вадим Сергеевич. Тема: «Интеллектуальный анализ и классификация веб-сайтов».
 
+Фактический запуск от 12.12.2026 и оба выполненных notebook сохранены в
+[experiments/colab_20261212](../experiments/colab_20261212/README.md).
+Полный цикл занял 172,01 с; результаты после скачивания проверены независимо.
+
 `src.ml.cloud_run.run_cloud(root_source, run_dir, dataset_mode='download', allow_local_smoke=False)`
 загружает официальный архив UCI, готовит признаки и выполняет полный `train(run_cv=True)`:
 train-only групповой CV для трех сетей, финальное обучение с ранней остановкой на validation,
@@ -55,7 +59,7 @@ Python 3.12 — минимальная версия текущих NumPy/scikit-
 ```python
 from datetime import datetime, timezone
 RUN = Path('/content') / ('phiusiil_cloud_' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
-env = dict(os.environ, OPENBLAS_NUM_THREADS='2', OMP_NUM_THREADS='2',
+env = dict(os.environ, OPENBLAS_NUM_THREADS='2', OMP_NUM_THREADS='2', MPLBACKEND='Agg',
            PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8')
 command = [str(VENV / 'bin/python'), '-m', 'src.ml.cloud_run',
            '--source', str(SOURCE), '--run-dir', str(RUN), '--dataset-mode', 'download']
@@ -65,6 +69,8 @@ run = subprocess.run(command, cwd=SOURCE, env=env, stdout=subprocess.PIPE,
 print(run.stdout)
 run.check_returncode()
 ```
+
+`MPLBACKEND='Agg'` заменяет унаследованный inline-backend Colab, который недоступен в отдельном venv.
 
 `--dataset-mode cache` допустим, только если в source имеется официальный
 `data/raw/phiusiil.zip`. Копируется исключительно этот архив; prepare заново проверяет его
@@ -95,8 +101,8 @@ files.download(str(RUN / 'cloud_downloads.json'))
   сравнение с локальным metrics.json, хеши новых весов.
 - `stdout.log`: stdout/stderr подготовки, CV, fit и анализа.
 - `cloud_executed.ipynb`: журнал действительно исполненных Python-ячеек этого процесса;
-  outputs записаны при исполнении, ошибки тоже сохраняются. Это не подделка запуска ядра
-  Jupyter; метод исполнения явно указан в notebook.metadata.execution_method. Повторный запуск
+  outputs записаны при исполнении, ошибки тоже сохраняются. Метод исполнения указан в
+  notebook.metadata.execution_method. Повторный запуск
   ячеек в существующий RUN_DIR блокируется. Для повторения используйте новый каталог и runner.
 - `models/`, `experiments/`, `data/`: только результаты данного запуска; исторические CPU,
   статические цифры RESULTS.md и тетрадь из analyze заменяются фактическими сведениями внутри

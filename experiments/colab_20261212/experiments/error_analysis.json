@@ -1,0 +1,37 @@
+{
+  "selected_model": "model2",
+  "errors": 103,
+  "false_negatives": 100,
+  "false_positives": 3,
+  "slices": [
+    {
+      "slice": "https=0",
+      "rows": 7107,
+      "errors": 0,
+      "accuracy": 1.0,
+      "phishing_rows": 7107
+    },
+    {
+      "slice": "https=1",
+      "rows": 30435,
+      "errors": 103,
+      "accuracy": 0.996615738459011,
+      "phishing_rows": 10067
+    },
+    {
+      "slice": "is_ip=0",
+      "rows": 37482,
+      "errors": 103,
+      "accuracy": 0.9972520143001974,
+      "phishing_rows": 17114
+    },
+    {
+      "slice": "is_ip=1",
+      "rows": 60,
+      "errors": 0,
+      "accuracy": 1.0,
+      "phishing_rows": 60
+    }
+  ],
+  "raw_urls_visited": false
+}

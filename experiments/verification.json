@@ -1,9 +1,9 @@
 {
-  "completed_at_utc": "2026-12-12T12:16:48.631417+00:00",
+  "completed_at_utc": "2026-12-12T12:40:37.626519+00:00",
   "root": "C:\\Users\\Svedima\\Desktop\\B24 and Claude\\practice_work\\project",
   "status": "passed",
   "summary_ru": "Проверок: 19; успешно: 19; ошибок: 0. Формальные ограничения перечислены отдельно.",
-  "seconds": 11.730082500027493,
+  "seconds": 11.534763199975714,
   "environment": {
     "python": "3.12.16",
     "platform": "Windows-10-10.0.19045-SP0",
@@ -38,7 +38,7 @@
           "src/web/schema.sql"
         ]
       },
-      "seconds": 0.00084
+      "seconds": 0.000838
     },
     {
       "name": "Импорт зависимостей",
@@ -66,7 +66,7 @@
           "typing_extensions": "4.16.0"
         }
       },
-      "seconds": 0.709427
+      "seconds": 0.702005
     },
     {
       "name": "Чтение manifest",
@@ -195,7 +195,7 @@
         "excluded_original_features": "All original engineered columns excluded. Only raw URL and label are used; features are recomputed without page content, reputation lookup or target-derived probabilities.",
         "network_policy": "Only UCI dataset archive is downloaded. Dataset URLs are never visited or resolved."
       },
-      "seconds": 0.000158
+      "seconds": 0.000146
     },
     {
       "name": "Чтение metadata",
@@ -465,7 +465,7 @@
         "original_validation_selected_model": "model2",
         "model3_evaluation_status": "Повторно используемый диагностический набор; результат не является независимым подтверждением улучшения."
       },
-      "seconds": 0.000226
+      "seconds": 0.000193
     },
     {
       "name": "Чтение метрик",
@@ -1377,7 +1377,7 @@
         },
         "model3_total_seconds": 22.57502019999083
       },
-      "seconds": 0.000421
+      "seconds": 0.00041
     },
     {
       "name": "Чтение model3",
@@ -1748,7 +1748,7 @@
         "completed_at_utc": "2026-12-12T09:33:31.477346+00:00",
         "domain_feature_sha256": "ac3c0841f71921bb029176b8c43e4574256837ec6c9b15bcec3b2cdd8d5feedd"
       },
-      "seconds": 0.000288
+      "seconds": 0.000283
     },
     {
       "name": "SHA-256 артефактов",
@@ -1768,7 +1768,7 @@
         "dataset_npz_note_ru": "Хеш dataset.npz измерен сейчас; независимый эталон в manifest отсутствует. Содержимое сверяется с CSV.",
         "original_models_note_ru": "model1/model2 совпали с хешами, сохраненными в metadata. Отдельной независимой временной аттестации хешей до model3 нет."
       },
-      "seconds": 0.201768
+      "seconds": 0.198497
     },
     {
       "name": "Массивы и разбиение",
@@ -1806,7 +1806,7 @@
           64
         ]
       },
-      "seconds": 0.572418
+      "seconds": 0.559191
     },
     {
       "name": "Источник, очистка и семантика цели",
@@ -1824,7 +1824,7 @@
         "source_to_target": "target = 1 - source_label",
         "feature_csv_matches_npz": true
       },
-      "seconds": 6.618922
+      "seconds": 6.506956
     },
     {
       "name": "Повторное вычисление доменных групп",
@@ -1833,7 +1833,7 @@
         "rows_recomputed": 234886,
         "psl_mode": "offline bundled ICANN, private domains excluded"
       },
-      "seconds": 1.242919
+      "seconds": 1.178469
     },
     {
       "name": "Согласованность выбора и metadata",
@@ -1844,7 +1844,7 @@
         "model3_evaluation": "post_hoc_diagnostic",
         "default_test_metrics_consistent": true
       },
-      "seconds": 0.00117
+      "seconds": 0.001359
     },
     {
       "name": "Перезагрузка и метрики model1",
@@ -1972,7 +1972,7 @@
           }
         }
       },
-      "seconds": 0.933238
+      "seconds": 0.923166
     },
     {
       "name": "Перезагрузка и метрики model2",
@@ -2100,7 +2100,7 @@
           }
         }
       },
-      "seconds": 0.392531
+      "seconds": 0.391122
     },
     {
       "name": "Перезагрузка и метрики model3",
@@ -2228,7 +2228,7 @@
           }
         }
       },
-      "seconds": 0.28624
+      "seconds": 0.283768
     },
     {
       "name": "Признаки и инвариантность model3",
@@ -2266,7 +2266,7 @@
           }
         ]
       },
-      "seconds": 0.098822
+      "seconds": 0.099894
     },
     {
       "name": "Задержка одиночного прогноза",
@@ -2276,32 +2276,32 @@
           "model1": {
             "warmup_calls": 10,
             "measured_calls": 100,
-            "median_ms": 0.139,
-            "p95_ms": 0.151805,
-            "min_ms": 0.136,
-            "max_ms": 0.1542
+            "median_ms": 0.14315,
+            "p95_ms": 0.19869999999999996,
+            "min_ms": 0.1365,
+            "max_ms": 1.6616
           },
           "model2": {
             "warmup_calls": 10,
             "measured_calls": 100,
-            "median_ms": 0.14045000000000002,
-            "p95_ms": 0.1534,
-            "min_ms": 0.1373,
-            "max_ms": 0.1899
+            "median_ms": 0.1451,
+            "p95_ms": 0.172905,
+            "min_ms": 0.1403,
+            "max_ms": 0.2441
           },
           "model3": {
             "warmup_calls": 10,
             "measured_calls": 100,
-            "median_ms": 0.1904,
-            "p95_ms": 0.206815,
-            "min_ms": 0.187,
-            "max_ms": 0.2089
+            "median_ms": 0.19325,
+            "p95_ms": 0.293665,
+            "min_ms": 0.1892,
+            "max_ms": 0.3309
           }
         },
         "scope_ru": "Один вызов ModelService.predict: нормализация, признаки, сеть и результат. Веб-запрос, SQLite и загрузка весов не включены.",
         "network_access_blocked": true
       },
-      "seconds": 0.060342
+      "seconds": 0.066232
     },
     {
       "name": "Схема SQLite в памяти",
@@ -2332,7 +2332,7 @@
         ],
         "database_used": ":memory:"
       },
-      "seconds": 0.001237
+      "seconds": 0.001401
     },
     {
       "name": "Артефакты не изменены аудитом",
@@ -2363,7 +2363,7 @@
           "src/web/schema.sql": "0c7034982f9fd7469196b8eaa824ac24ac80a87629841812e948e42133c3f931"
         }
       },
-      "seconds": 0.206533
+      "seconds": 0.206223
     },
     {
       "name": "Подсчет логических строк",
@@ -2371,11 +2371,11 @@
       "details": {
         "method_ru": "Python tokenize: логическая строка до NEWLINE или ;, без комментариев и docstrings; продолжения строк считаются один раз.",
         "categories": {
-          "production": 2568,
+          "production": 2871,
           "verification": 393,
-          "tests": 871
+          "tests": 1013
         },
-        "total": 3832,
+        "total": 4277,
         "production_threshold": 2000,
         "production_meets_threshold": true,
         "files": [
@@ -2408,6 +2408,12 @@
             "category": "production",
             "logical_lines": 286,
             "sha256": "22201381a5d9fa664d0c82770dcdc308060c4397f435172b607707acac85e5aa"
+          },
+          {
+            "file": "src/ml/cloud_run.py",
+            "category": "production",
+            "logical_lines": 303,
+            "sha256": "1165678bf09b5ed02dec7e215199695073df5c8472acee1da0169459a3600a65"
           },
           {
             "file": "src/ml/compare_algorithms.py",
@@ -2536,6 +2542,12 @@
             "sha256": "2bea7cf8061f23392da5ffa2eeabe8b61d0385278dbce7022ebca9c70b966315"
           },
           {
+            "file": "tests/test_cloud_run.py",
+            "category": "tests",
+            "logical_lines": 142,
+            "sha256": "bda4448ab6a6233836b7d7443ff6211508b2b65a224c14bea1b5278bb270a891"
+          },
+          {
             "file": "tests/test_external.py",
             "category": "tests",
             "logical_lines": 124,
@@ -2573,7 +2585,7 @@
           }
         ]
       },
-      "seconds": 0.171219
+      "seconds": 0.189248
     }
   ],
   "warnings_ru": [

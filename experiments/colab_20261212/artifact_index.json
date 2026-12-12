@@ -1,0 +1,204 @@
+{
+  "status": "verified_import",
+  "source_commit": "ea4f290347cc561fec535b0cf9dc2a206efd4370",
+  "source_repository": "https://github.com/baobabu/P.Praktika_Univer",
+  "downloaded_archive_sha256": "38c63e54ce04a8603421dbe7d60b01794e89c6d9a53fc58fb177bc6420463913",
+  "copied_files": {
+    "cloud_executed.ipynb": {
+      "sha256": "eb75c08e1b8631d07a96624a56685a2ede1749d26ce0cfec2b725cad251abccb",
+      "bytes": 384901
+    },
+    "cloud_run.json": {
+      "sha256": "d13e7b78d80ea0634c872c394d075238da44e0bc2906c6c9a2ae394c647fe838",
+      "bytes": 55557
+    },
+    "colab_session.ipynb": {
+      "sha256": "b7da7133c4d99f06c5bc4f14cd2d10b7b2f25df25f5b6421636b4ac0135aedd4",
+      "bytes": 83542
+    },
+    "data/manifest.json": {
+      "sha256": "d821046f8a2e78cfde3aa0b1f2fb5a961f21756ad53fc56d5839ae1a9abaeead",
+      "bytes": 3600
+    },
+    "data/processed/dataset.npz": {
+      "sha256": "802d5a88398b09697b683c738a38605c52064f7c9eac3d3bcd181621b873c190",
+      "bytes": 8066238
+    },
+    "data/processed/domain_features.npz": {
+      "sha256": "fef51edf67ebb7b41c1e255e24073cc5d9d500836c37e4383f2a8488ad01ae38",
+      "bytes": 6170795
+    },
+    "data/processed/excluded.csv": {
+      "sha256": "e0d0757a3a79602d4a343fbb109179df1a695fe3b26e5ce96f0dfb75e6958c66",
+      "bytes": 1076
+    },
+    "data/processed/url_features.csv.gz": {
+      "sha256": "4380583b33bdd64234d543c890e57d22dc0ee7871fd39727dba6b13dbe691bc3",
+      "bytes": 15059491
+    },
+    "experiments/chapter2_facts.json": {
+      "sha256": "ee997e2d4247806dfb75d2d920ac1bae967b2575fd44da72d0b86e37cc9b26ef",
+      "bytes": 32988
+    },
+    "experiments/confusion_matrix.png": {
+      "sha256": "79bd265c440bd2c0be01deba3e9785d11c692fccc7d0d9b5e55551c2d294d345",
+      "bytes": 62207
+    },
+    "experiments/confusion_model3.png": {
+      "sha256": "555e863425bddb54de81fdbd8fadf376bd2c3774766413ecbfba5c99e2d4033a",
+      "bytes": 71149
+    },
+    "experiments/cross_validation.json": {
+      "sha256": "cf7737b99c5fd0a49fb864e7f259aadbcc272e39958a9bfc344b0513b0755cce",
+      "bytes": 9122
+    },
+    "experiments/data_bias_analysis.json": {
+      "sha256": "c08a05a1e8e524cb6a9f35577c60c65a47b682efe8f3d3e0030ea10b9eeffbfc",
+      "bytes": 918
+    },
+    "experiments/dataset_profile.png": {
+      "sha256": "06b5b639fd206ee7bda47c70a224ab7b05ee6c46186911e89a7d35de32c3b623",
+      "bytes": 53317
+    },
+    "experiments/diagnostic_model3.json": {
+      "sha256": "42f42b2412b75a4fbd331eeec3eacff2b2ff2a3d1fcb97feb952e217ab6d31dd",
+      "bytes": 11102
+    },
+    "experiments/error_analysis.json": {
+      "sha256": "a7add1dc80c7adb612116effc185522ab4ae3db51e51e1d583329a7b6cc92930",
+      "bytes": 695
+    },
+    "experiments/high_confidence_errors.csv": {
+      "sha256": "5c9d56ebd958f3a7f0161d8e9cf8a600a60f09e009092f854b67e507d1e3fcc9",
+      "bytes": 4093
+    },
+    "experiments/metrics.json": {
+      "sha256": "dc0dadbe7b6b101b0f08a5f3698a4a9880982888b0e4c90f60d7d47d265f10f0",
+      "bytes": 28948
+    },
+    "experiments/model1_pr.csv": {
+      "sha256": "42cb092858ef6f1c7545586eaef16cb612bc256207e11b479d7468145805755a",
+      "bytes": 663347
+    },
+    "experiments/model1_roc.csv": {
+      "sha256": "1efc48860e341c65e5d7bea41a0393207d7c681d518226a070370ccba03c969f",
+      "bytes": 198340
+    },
+    "experiments/model1_train_history.csv": {
+      "sha256": "737ec0b9f59d10d909b2a3c3d983ea6d6b8d036549b625fa764652f62d8c13a6",
+      "bytes": 1447
+    },
+    "experiments/model2_pr.csv": {
+      "sha256": "d948960fd90e8ba213aeb39bd35d4ca6a4c368319766a73286a17b69d410ca4e",
+      "bytes": 712984
+    },
+    "experiments/model2_roc.csv": {
+      "sha256": "fc56a5a4c7b3a25ec22bc89084f18074dd6d2986c91d6866a4ba6ef5d0a621d9",
+      "bytes": 229470
+    },
+    "experiments/model2_train_history.csv": {
+      "sha256": "9358c0bff59fa0a81f37ac7fa488e7a8a7ddb0340d982a29c01289e6ce84d5f3",
+      "bytes": 1695
+    },
+    "experiments/model3_pr.csv": {
+      "sha256": "d9dc4413b0e9635ce5587be7f55f7bb17a6cf6835c8696a81fa59fb86089d860",
+      "bytes": 959406
+    },
+    "experiments/model3_roc.csv": {
+      "sha256": "7ffe4303a1161d2a4ba4b84d716368f4253a1a6a344523a357f06d198a0dd628",
+      "bytes": 423869
+    },
+    "experiments/model3_test_errors.csv": {
+      "sha256": "b75f97836b8ee8ab17992c7da5bdaceb2f3829f71c4e72ee5723b0be604bb4f7",
+      "bytes": 493268
+    },
+    "experiments/model3_train_history.csv": {
+      "sha256": "eeb1960ddc5c3692c16bb3b11e3bb189f017eaa6caac784bf049711138d8a802",
+      "bytes": 2042
+    },
+    "experiments/neural_architecture.png": {
+      "sha256": "85c274a9c334b69dd743b2520efd8523a728795943e72b057b0aa24c68597aa5",
+      "bytes": 139117
+    },
+    "experiments/research.ipynb": {
+      "sha256": "eb75c08e1b8631d07a96624a56685a2ede1749d26ce0cfec2b725cad251abccb",
+      "bytes": 384901
+    },
+    "experiments/RESULTS.md": {
+      "sha256": "dab6c16610c72ac6f62168d5dfba9de25a63332c913dcdab53586a6434d84466",
+      "bytes": 4395
+    },
+    "experiments/roc_pr.png": {
+      "sha256": "50b02b62b5d7371e574425757b2fb6ea58a523f8f6c965fa015254922e7c2031",
+      "bytes": 116675
+    },
+    "experiments/selection_before_test.json": {
+      "sha256": "58ac2766588d9efc595ea439d8022da3252385eca269e859c802ca06f02e00f1",
+      "bytes": 279
+    },
+    "experiments/test_errors.csv": {
+      "sha256": "c1688a7ae54505ac2187ccc08f87051328477b8ac6897f24c859dbff903d2f95",
+      "bytes": 12808
+    },
+    "experiments/train_history.json": {
+      "sha256": "defd6fdebf723a989e55eb761a02fe6b8f89770b47dcb9881014c8364698b0ac",
+      "bytes": 12683
+    },
+    "experiments/training_history.png": {
+      "sha256": "33dfacce86e7a2ef20e132b0d572b3d5982a57b525677d65bdbd8e5ffa059cc2",
+      "bytes": 121081
+    },
+    "experiments/url_variant_diagnostics.json": {
+      "sha256": "cfcc1269fddcbd292cf7957c8bf7559725c4b5f650646c36f9e95e5919ecfef3",
+      "bytes": 4532
+    },
+    "installed_packages.txt": {
+      "sha256": "0af5331c505d2d89ab8388e66b499cf577beff6505bddfdb5d192b0ea8373e5d",
+      "bytes": 616
+    },
+    "models/metadata.json": {
+      "sha256": "9143422afa5af31d872e28a9ec48b97dfcb53f8de68151fdf3eef3f8bc6eacad",
+      "bytes": 12724
+    },
+    "models/model1.npz": {
+      "sha256": "18bc877e1dc796f500ebd7203a027390d743082917cdead2e697c681485d8ddf",
+      "bytes": 13208
+    },
+    "models/model2.npz": {
+      "sha256": "58b35f36068e69a99b78f922921b1b7134fac63cff25872cb3d933a534aa283f",
+      "bytes": 48563
+    },
+    "models/model3.npz": {
+      "sha256": "4280009604df167c9c1ca820c6b6b2fc690fe7b3925abfbfbbc0235b433a1292",
+      "bytes": 12966
+    },
+    "models/selected.npz": {
+      "sha256": "4280009604df167c9c1ca820c6b6b2fc690fe7b3925abfbfbbc0235b433a1292",
+      "bytes": 12966
+    },
+    "stdout.log": {
+      "sha256": "65b063d05c49283297e5f5156aa328fa9d5501e450a29e8a58ef517735fb4d0e",
+      "bytes": 38955
+    }
+  },
+  "identical_data_reused_from_project_root": {
+    "data/raw/phiusiil.zip": {
+      "project_path": "data/raw/phiusiil.zip",
+      "sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+      "bytes": 15376007
+    },
+    "data/raw/PhiUSIIL_Phishing_URL_Dataset.csv": {
+      "project_path": "data/raw/PhiUSIIL_Phishing_URL_Dataset.csv",
+      "sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+      "bytes": 56854345
+    }
+  },
+  "source_snapshot": "All source bytes match the source_commit and current project; source_hashes are retained in cloud_run.json.",
+  "restore_note": "To reconstruct this run directory, copy each reused file from project_path into its relative data path. Files are byte-identical; copied cloud outputs are unchanged.",
+  "post_import_validation": {
+    "file": "validation.json",
+    "sha256": "4f14c861e687898dd7eda0691131673128d6a35b49b160ac2c3fd7055a686e40",
+    "status": "PASS_WITH_NOTES",
+    "checks_passed": 12
+  }
+}
